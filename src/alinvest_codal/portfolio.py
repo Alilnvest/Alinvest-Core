@@ -197,9 +197,9 @@ def walk_forward(df: pd.DataFrame, signal_fn: Callable[[pd.DataFrame], pd.Series
                  config: BacktestConfig | None = None) -> pd.DataFrame:
     """ارزیابی walk-forward: پنجره‌های متوالی آموزش/آزمون روی یک نماد.
 
-    در هر پنجره سیگنال با ``signal_fn`` فقط روی بخش آموزش ساخته و روی
-    بخش آزمون با ``run_backtest`` اجرا می‌شود (بدون look-ahead بین
-    پنجره‌ها). خروجی هر پنجره: بازه آزمون، بازده، شارپ، حداکثر افت و
+    در هر پنجره ``signal_fn`` با داده تا پایان همان پنجره فراخوانی و فقط
+    سیگنال بخش آزمون با ``run_backtest`` اجرا می‌شود؛ خودِ ``signal_fn``
+    نباید داخل پنجره از روزهای بعدی استفاده کند. خروجی هر پنجره: بازه آزمون، بازده، شارپ، حداکثر افت و
     تعداد معامله.
     """
     from .backtest import run_backtest

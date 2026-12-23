@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-تست کامل Alinvest-Core 2.3.0 — آفلاین + زنده (TSETMC)
+تست کامل Alinvest-Core 2.3.2 — آفلاین + زنده (TSETMC)
 
 اجرا (روی شبکهٔ ایران):
-    unzip Alinvest-Core-2.3.0.zip -d Alinvest-Core-2.3.0
-    cd Alinvest-Core-2.3.0
+    unzip Alinvest-Core-2.3.2.zip -d Alinvest-Core-2.3.2
+    cd Alinvest-Core-2.3.2
     pip install -e .
     python test_live_v23.py                 # آفلاین + زنده
     python test_live_v23.py --offline       # فقط آفلاین (بدون شبکه)
@@ -60,7 +60,7 @@ def offline_tests() -> None:
     import alinvest_codal as pkg
 
     def t_version():
-        assert pkg.__version__ == "2.3.0", pkg.__version__
+        assert pkg.__version__ == "2.3.2", pkg.__version__
         return f"version={pkg.__version__}"
 
     def t_exports():
@@ -421,13 +421,13 @@ def online_tests(symbol: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="تست کامل Alinvest-Core 2.3.0")
+    parser = argparse.ArgumentParser(description="تست کامل Alinvest-Core 2.3.2")
     parser.add_argument("--offline", action="store_true", help="فقط تست آفلاین")
     parser.add_argument("--symbol", default="فولاد")
     args = parser.parse_args()
 
     print("=" * 70)
-    print("Alinvest-Core 2.3.0 — Live + Offline Test")
+    print("Alinvest-Core 2.3.2 — Live + Offline Test")
     print("=" * 70)
     try:
         import alinvest_codal as pkg

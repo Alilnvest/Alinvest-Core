@@ -70,7 +70,7 @@ def _get_report_response(letter: Letter, sheet_id: str | None, *, client: Any | 
     url, query = report_request(letter, sheet_id)
     try:
         if client is None:
-            return http.get(url, params=query, timeout=30, use_cache=use_cache)
+            return http.get(url, params=query, use_cache=use_cache)
         return client.get(url, params=query, use_cache=use_cache)
     except CodalNotFoundError as exc:
         # ۴۰۴ یعنی «این اطلاعیه/صفحه نیست»، نه خطای شبکه؛ حلقه‌های fetch فقط DataSourceError/NetworkError

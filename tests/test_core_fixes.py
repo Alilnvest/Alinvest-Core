@@ -6,7 +6,7 @@ from alinvest_codal.adjust import apply_full_adjustment
 from alinvest_codal.backtest import run_backtest
 from alinvest_codal.exceptions import DataSourceError
 from alinvest_codal.frames import cells_to_dataframe
-from alinvest_codal.fundamental import profitability_margins
+from alinvest_codal.fundamental import leverage_ratio, profitability_margins
 from alinvest_codal.models import FinancialReport
 
 
@@ -55,3 +55,19 @@ def test_ttm_falls_back_to_annual_report(monkeypatch):
     monkeypatch.setattr(ttm, "find_annual_report", lambda *a, **k: annual)
     result = ttm.ttm_income("وبملت")
     assert list(result.table["ttm"]) == [1200] and result.annual_tracing_no == 2
+
+
+def test_leverage_uses_totals_not_current_rows():
+    df = pd.DataFrame({1: ["جمع دارايي‌هاي جاري", "جمع بدهي‌هاي جاري", "جمع بدهي‌ها",
+                           "جمع دارايي‌ها", "جمع حقوق مالکانه"],
+                       2: ["5195934452", "3530635813", "4042743349", "7791006795", "3748263446"]})
+    result = leverage_ratio(df)
+    assert result["total_assets"] == 7791006795
+    assert result["total_liabilities"] == 4042743349
+    assert result["total_equity"] == 3748263446
+    assert result["debt_to_assets_pct"] == 51.89
+
+
+def test_bank_revenue_label():
+    df = pd.DataFrame({1: ["درآمد عملیاتی", "سود(زیان) عملیاتی"], 2: ["200", "100"]})
+    assert profitability_margins(df)["operating_margin_pct"] == 50.0

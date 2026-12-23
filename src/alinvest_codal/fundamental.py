@@ -79,7 +79,7 @@ def profitability_margins(income: pd.DataFrame | dict[str, Any] | None) -> dict[
     سرفصلی پیدا نشود مقدار ``None`` می‌ماند (حدس زده نمی‌شود).
     """
     values = _extract_statement_values(income)
-    revenue = _pick(values, ("درآمدهای عملیاتی", "جمع درآمدهای عملیاتی", "فروش خالص", "فروش"))
+    revenue = _pick(values, ("درآمدهای عملیاتی", "درآمد عملیاتی", "جمع درآمدهای عملیاتی", "جمع درآمد عملیاتی", "فروش خالص", "فروش"))
     gross = _pick(values, ("سود ناخالص",))
     operating = _pick(values, ("سود عملیاتی",))
     net = _pick(values, ("سود خالص",))
@@ -122,16 +122,20 @@ def _extract_statement_values(income: Any) -> dict[str, float | None]:
     return out
 
 
-def _pick(values: dict[str, float | None], needles: tuple[str, ...] | None):
-    """تطبیق با یکسان‌سازی ي/ك و پرانتز؛ اول تطبیق دقیق و ردیف هر سهم هرگز."""
-    keys = [(row_key(k), v) for k, v in values.items() if v is not None]
-    keys = [(k.replace("سودزیان", "سود"), v) for k, v in keys if "هرسهم" not in k]
-    wanted = [row_key(n) for n in needles]
-    for exact in (True, False):
-        for needle in wanted:
-            for key, val in keys:
-                if (key == needle) if exact else key.startswith(needle):
-                    return val
+def _pick(values: dict[str, float | None], needles: tuple[str, ...]) -> float | None:
+    """فقط تطبیق دقیق برچسب (با یکسان‌سازی ي/ك و پرانتز).
+
+    تطبیق پیشوندی عمداً وجود ندارد: «جمع دارایی‌های جاری» نباید به‌جای
+    «جمع دارایی‌ها» برداشته شود. برچسب ناشناخته یعنی ``None``، نه حدس.
+    """
+    keys: dict[str, float] = {}
+    for label, val in values.items():
+        if val is not None:
+            keys.setdefault(row_key(label).replace("سودزیان", "سود"), val)
+    for needle in needles:
+        key = row_key(needle)
+        if key in keys:
+            return keys[key]
     return None
 
 
@@ -157,9 +161,9 @@ def growth_rates(series: pd.Series | list[float] | None) -> dict[str, Any]:
 def leverage_ratio(balance: pd.DataFrame | dict[str, Any] | None) -> dict[str, Any]:
     """نسبت بدهی و اهرم از ترازنامهٔ کدال: بدهی/دارایی و بدهی/حقوق صاحبان سهام (درصد/نسبت)."""
     values = _extract_statement_values(balance)
-    assets = _pick(values, ("جمع دارایی", "دارایی‌ها", "دارایی ها"))
-    liabilities = _pick(values, ("جمع بدهی", "بدهی‌ها", "بدهی ها"))
-    equity = _pick(values, ("جمع حقوق صاحبان سهام", "حقوق صاحبان سهام"))
+    assets = _pick(values, ("جمع دارایی‌ها", "جمع کل دارایی‌ها", "دارایی‌ها"))
+    liabilities = _pick(values, ("جمع بدهی‌ها", "جمع کل بدهی‌ها", "بدهی‌ها"))
+    equity = _pick(values, ("جمع حقوق مالکانه", "جمع حقوق صاحبان سهام", "حقوق مالکانه", "حقوق صاحبان سهام"))
     return {
         "debt_to_assets_pct": _pct(liabilities, assets),
         "debt_to_equity": _div(liabilities, equity),
@@ -253,10 +257,10 @@ def earnings_quality(income: Any = None, *, operating_cash_flow: float | None = 
     مقدار ناموجود ``None`` می‌ماند (صفر ساختگی ساخته نمی‌شود).
     """
     values = _extract_statement_values(income) if income is not None else {}
-    ni = _f(net_income) if net_income is not None else values.get("net_income")
+    ni = _f(net_income) if net_income is not None else values.get("net_income", _pick(values, ("سود خالص",)))
     ocf = _f(operating_cash_flow)
-    assets = _f(total_assets) if total_assets is not None else values.get("total_assets")
-    rev = _f(revenue) if revenue is not None else values.get("revenue")
+    assets = _f(total_assets) if total_assets is not None else values.get("total_assets", _pick(values, ("جمع دارایی‌ها",)))
+    rev = _f(revenue) if revenue is not None else values.get("revenue", _pick(values, ("درآمدهای عملیاتی", "درآمد عملیاتی")))
     return {
         "net_income": ni,
         "operating_cash_flow": ocf,

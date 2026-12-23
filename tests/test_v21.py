@@ -212,17 +212,10 @@ def test_parse_market_watch_json_keeps_order_book():
     assert df.iloc[1]["pe"] == pytest.approx(29.1)
 
 
-def test_get_dps_404_becomes_not_found():
+def test_get_dps_needs_symbol_not_inscode():
     import alinvest_codal.tsetmc as m
-    orig = m._get_json
-    def boom(url, **kw):
-        raise RuntimeError("HTTP 404")
-    m._get_json = boom  # type: ignore
-    try:
-        with pytest.raises(CodalNotFoundError):
-            m.get_dps("46348559193224090")
-    finally:
-        m._get_json = orig  # type: ignore
+    with pytest.raises(ValueError):
+        m.get_dps("46348559193224090")
 
 
 # --------------------------------------------------------------------------- #
@@ -397,7 +390,7 @@ def test_dividend_yield():
 def test_package_v21_exports_and_backcompat():
     import alinvest_codal as pkg
 
-    assert pkg.__version__ == "2.3.1"
+    assert pkg.__version__ == "2.3.2"
     for name in ("quant", "stream", "get_client_type_history", "get_share_changes",
                  "get_dps", "get_daily_list", "apply_gap_adjustment",
                  "compute_money_flow", "compute_movement_power", "detect_swing_legs",

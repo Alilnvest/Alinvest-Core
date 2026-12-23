@@ -8,7 +8,7 @@
   <a href="https://pypi.org/project/Alinvest-Core/"><img src="https://img.shields.io/pypi/v/Alinvest-Core?label=PyPI&color=blue" alt="نسخه در PyPI"></a>
   <a href="https://pypi.org/project/Alinvest-Core/"><img src="https://img.shields.io/pypi/pyversions/Alinvest-Core" alt="نسخه‌های پشتیبانی‌شده Python"></a>
   <a href="https://github.com/Alilnvest/Alinvest-Core"><img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" alt="مخزن GitHub"></a>
-  <img src="https://img.shields.io/badge/Version-2.3.1-green" alt="نسخه 2.3.1">
+  <img src="https://img.shields.io/badge/Version-2.3.2-green" alt="نسخه 2.3.2">
   <img src="https://img.shields.io/badge/Data-Codal_%2B_TSETMC-orange" alt="منبع داده: کدال و TSETMC">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="مجوز MIT">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10 به بالا">
@@ -16,7 +16,7 @@
 
 **کلیدواژه‌ها:** کتابخانه پایتون بورس ایران، دانلود داده بورس با پایتون، کدال codal.ir، تی‌اس‌ای‌ام‌سی TSETMC، تابلوخوانی بورس، پول هوشمند، ورود پول حقیقی، قدرت خریدار حقیقی، سرانه خرید و فروش حقیقی، تاریخچه حقیقی حقوقی، تحلیل تکنیکال بورس (RSI، MACD، میانگین متحرک)، تحلیل بنیادی سهام (P/E، EPS، DPS)، اسکرینر سهام، فیلتر صف خرید و فروش، تعدیل قیمت سهام، افزایش سرمایه، سود نقدی DPS، بک‌تست استراتژی معاملاتی، کندل دقیقه‌ای، صورت‌های مالی، `pip install Alinvest-Core` — Iran stock market, Tehran Stock Exchange, Codal financial statements, TSETMC API, stock screening, backtesting
 
-نسخهٔ فعلی: **2.3.1** — سازگار با Python 3.10 به بالا. همهٔ APIهای نسخه‌های ۱.x و ۲.x بدون تغییر باقی مانده‌اند. راهنمای تفصیلی ماژول‌های بازار در [CORE_V2_FA.md](CORE_V2_FA.md) و جزئیات کامل API کدال در [README_Codal_FA_legacy.md](README_Codal_FA_legacy.md) آمده است.
+نسخهٔ فعلی: **2.3.2** — سازگار با Python 3.10 به بالا. همهٔ APIهای نسخه‌های ۱.x و ۲.x بدون تغییر باقی مانده‌اند. راهنمای تفصیلی ماژول‌های بازار در [CORE_V2_FA.md](CORE_V2_FA.md) و جزئیات کامل API کدال در [README_Codal_FA_legacy.md](README_Codal_FA_legacy.md) آمده است.
 
 ## این کتابخانه چه کار می‌کند؟
 
@@ -79,6 +79,10 @@
   - [حسابرسی نماد (audit)](#حسابرسی-نماد-audit)
   - [اتوماسیون و ذخیره‌سازی محلی](#اتوماسیون-و-ذخیره‌سازی-محلی)
   - [مدل‌ها و لایهٔ HTTP](#مدل‌ها-و-لایهٔ-http)
+- [سود نقدی هر سهم (DPS)](#سود-نقدی-هر-سهم-dps)
+- [گزارش میان‌دوره‌ای و TTM](#گزارش-میان‌دوره‌ای-و-ttm)
+- [ابزارهای تکمیلی](#ابزارهای-تکمیلی)
+- [محدودیت‌ها و نکات شبکه](#محدودیت‌ها-و-نکات-شبکه)
 - [مدیریت خطا و اصول داده](#مدیریت-خطا-و-اصول-داده)
 - [تست و توسعه](#تست-و-توسعه)
 - [سوالات متداول](#سوالات-متداول)
@@ -89,7 +93,7 @@
 
 | حوزه | قابلیت‌ها |
 |---|---|
-| **دانلود داده بورس** | سابقهٔ قیمت و شاخص، فهرست روزانهٔ JSON، ریزمعاملات و کندل دقیقه‌ای (۳۰ ثانیه تا ۱ ساعت)، دانلود یکجای چند نماد یا کل بازار با گزارش پیشرفت، عمق بازار (۵ مظنه)، سهامداران عمده، افزایش سرمایه و DPS |
+| **دانلود داده بورس** | سابقهٔ قیمت و شاخص، فهرست روزانهٔ JSON، ریزمعاملات و کندل دقیقه‌ای (۳۰ ثانیه تا ۱ ساعت)، دانلود یکجای چند نماد یا کل بازار با گزارش پیشرفت، عمق بازار (۵ مظنه)، سهامداران عمدهو افزایش سرمایه |
 | **کدال و صورت‌های مالی** | جست‌وجوی اطلاعیه با فیلتر نماد/تاریخ شمسی/نوع نامه/کد نامه، صورت سود و زیان، ترازنامه، جریان وجوه نقد، تغییرات حقوق مالکانه، سود جامع، گزارش فعالیت ماهانه، شرکت‌های فرعی و وابسته، اعضای هیئت‌مدیره، متن نظر حسابرس، صورت‌های صندوق‌ها، TTM، snapshot چندصورت مالی، کنترل کیفیت صورت‌ها، حسابرسی نماد با مقایسهٔ اصلاحیه‌ها، ذخیرهٔ SQLite، اتوماسیون (`CodalBot`)، API ناهم‌زمان، سرور MCP فقط‌خواندنی |
 | **TSETMC و دیده‌بان بازار** | حل نماد، اطلاعات نماد (EPS برآوردی و P/E گروه)، تاریخچهٔ حقیقی/حقوقی از ۲۰۰۸، دیده‌بان بازار JSON با عمق سفارش، شاخص‌های زنده، نمای کلی بازار، وضعیت پایانی نماد |
 | **تابلوخوانی و پول هوشمند** | قدرت خریدار حقیقی، سرانهٔ خرید/فروش حقیقی، جریان پول حقیقی، ورود/خروج پول هوشمند، حجم مشکوک، امتیاز نقدشوندگی، اسکرین تابلو، فیلتر صف خرید/فروش و جهش تیک |
@@ -164,10 +168,10 @@ screening.save_scan(scan, "scan.csv")
 | `get_market_watch` / `get_market_watch_json` | دیده‌بان کل بازار: قیمت، تغییر، EPS، P/E، حجم و ارزش همهٔ نمادها در یک فراخوانی؛ نسخهٔ JSON عمق سفارش (`order_book`) هر نماد را هم دارد و برای اسکرینر و فیلتر صف استفاده می‌شود |
 | `get_closing_info(symbol)` | وضعیت نماد (مجاز/ممنوع/توقف)، آخرین قیمت پایانی و تاریخ آخرین معامله؛ قبل از هر تحلیلی وضعیت سهم را مشخص می‌کند |
 | `get_share_changes(symbol)` | تاریخچهٔ افزایش سرمایه‌ها: تاریخ، درصد و نسبت سهام قدیم/جدید؛ ورودی تعدیل سرمایه و تقویم رویدادها |
-| `get_dps(symbol)` | سود نقدی هر سهم (DPS) مصوب هر سال؛ اگر نماد DPS نداشته باشد `CodalNotFoundError` می‌دهد (صفر ساختگی ساخته نمی‌شود)؛ ورودی بازده نقدی و تعدیل سود نقدی |
+| `get_dps(symbol, max_years=3)` | سود نقدی هر سهم (ریال) مصوب مجمع، از اطلاعیه‌های «تصمیمات مجمع» کدال (TSETMC این داده را ندارد)؛ `date` تاریخ مجمع است و نبود داده `CodalNotFoundError` می‌دهد |
 | `get_indices_live` | شاخص‌های زندهٔ بازار (شاخص کل، هم‌وزن و شاخص‌های صنایع) با تغییر لحظه‌ای |
-| `get_market_overview(flow=None)` | نمای کلی بازار در یک نگاه: مقدار شاخص کل و تغییر آن، شاخص هم‌وزن، ارزش بازار و جریان معاملات؛ برای داشبورد روزانه |
-| `get_key_stats(symbol)` | آمار کلیدی نماد برای تابلوخوانی (سرانه‌ها و نسبت‌های آمادهٔ TSETMC) |
+| `get_market_overview()` | نمای کلی بازار در یک نگاه: مقدار شاخص کل، ارزش بازار و وضعیت بازار (باز/بسته)؛ برای داشبورد روزانه |
+| `get_key_stats()` | آمار کلیدی **کل بازار** (میانگین حجم/ارزش ۳ و ۱۲ ماهه، رتبه‌ها و …) در یک DataFrame |
 | `last_trade_day()` | آخرین روز معاملاتی تقویم بورس؛ برای تشخیص تازگی داده و روزهای تعطیل |
 | `apply_gap_adjustment(df)` / `apply_capital_adjustment(df, share_changes)` | تعدیل مستقل شکاف قیمت / افزایش سرمایه روی هر DataFrame آماده (بدون نیاز به فراخوانی شبکه) |
 
@@ -176,7 +180,7 @@ from alinvest_codal import tsetmc
 
 info = tsetmc.resolve_symbol("فولاد")
 print(info.inscode, info.name)
-print(tsetmc.get_market_overview())          # وضعیت بازار + شاخص کل
+print(tsetmc.get_market_overview())          # شاخص کل + وضعیت بازار
 print(tsetmc.get_best_limits_now("فولاد"))    # عمق لحظه‌ای
 print(tsetmc.get_trade_details("فولاد", timeframe="15m").head())  # کندل ۱۵دقیقه‌ای
 ```
@@ -316,7 +320,6 @@ from alinvest_codal.adjust import apply_full_adjustment
 adjusted = apply_full_adjustment(
     hist,
     share_changes=tsetmc.get_share_changes("فولاد"),
-    dps=tsetmc.get_dps("فولاد"),   # در صورت نبود DPS خطا می‌دهد؛ خودتان مدیریت کنید
 )
 # خروجی: قیمت‌های تعدیل‌شده + raw_open/raw_close/... + adjustment_factor و عامل‌های جزئی
 ```
@@ -369,7 +372,7 @@ print(codal_events("فولاد"))                      # افزایش سرمای
 | تابع / کلاس | توضیح مالی |
 |---|---|
 | `run_backtest(df, signals, config=None, price_col="open")` → `BacktestResult` | اجرای بک‌تست روزانهٔ یک نماد؛ `signals` سری با مقادیر ۱ (خرید/نگهداری)، ‎-۱ (فروش/خروج)، ۰ (بدون تغییر) یا DataFrame با ستون `signal` است. خروجی: `trades` (معاملات)، `equity_curve` (منحنی ارزش پرتفوی) و `stats` (بازده کل/سالانه، نوسان، شارپ، حداکثر افت، تعداد معامله) |
-| `BacktestConfig(initial_capital=100_000_000, fee_pct=0.0035, allow_short=False)` | تنظیمات بک‌تست: سرمایهٔ اولیه (تومان)، کارمزد هر معامله به‌صورت کسری (پیش‌فرض ۰٫۳۵٪) و اجازهٔ فروش استقراضی (پیش‌فرض خاموش) |
+| `BacktestConfig(initial_capital=100_000_000, fee_pct=0.0035, allow_short=False)` | تنظیمات بک‌تست: سرمایهٔ اولیه (هم‌واحد قیمت‌ها، یعنی ریال) و کارمزد هر طرف معامله به‌صورت کسری (پیش‌فرض ۰٫۳۵٪). `allow_short` رزرو شده است و فعلاً فروش استقراضی پیاده‌سازی نشده |
 | `signals_from_money_flow(flow)` | سیگنال آماده از پرچم‌های پول هوشمند: ورود پول هوشمند ⇒ خرید، خروج ⇒ فروش (خروجی `compute_money_flow_series`) |
 | `signals_from_movement_power(scored, buy_threshold=30, sell_threshold=-30)` | سیگنال از امتیاز قدرت حرکت: بالای ‎+۳۰ خرید، زیر ‎-۳۰ فروش |
 
@@ -445,7 +448,7 @@ engine = AlertEngine(queue_alerts() + smart_money_alerts() + volume_spike_alerts
 | `intraday.get_intraday_candles(symbol, date=None, timeframe="5m", use_cache=True)` | کندل‌های درون‌روزی (دقیقه‌ای) یک نماد برای یک روز معاملاتی؛ ریزمعاملات روز با `get_trade_details` گرفته و تجمیع می‌شوند و اگر `date` داده نشود آخرین روز معاملاتی دارای داده انتخاب می‌شود |
 | `intraday.ticks_to_candles(ticks, timeframe="5m")` | تجمیع ریزمعاملات آماده (ستون‌های `datetime/price/volume/count`) به کندل OHLCV؛ بازه‌های خالی (بدون معامله) در خروجی نمی‌آیند |
 | `portfolio.run_portfolio_backtest(prices, signals, config=None, price_col="open")` → `PortfolioResult` | بک‌تست چندنمادی با **وزن برابر**: سرمایه در هر روز بین نمادهایی که سیگنال خرید فعال دارند به‌طور مساوی تقسیم می‌شود؛ خروجی: منحنی ارزش کل (`equity_curve`)، معاملات هر نماد (`trades`) و آمار (`stats`)، بدون look-ahead |
-| `portfolio.walk_forward(df, signal_fn, train_days=250, test_days=60, config=None)` | ارزیابی **walk-forward**: پنجره‌های متوالی آموزش/آزمون؛ در هر پنجره سیگنال با `signal_fn` فقط روی بخش آموزش ساخته و روی بخش آزمون اجرا می‌شود تا بیش‌برازش (overfitting) مشخص شود |
+| `portfolio.walk_forward(df, signal_fn, train_days=250, test_days=60, config=None)` | ارزیابی **walk-forward**: پنجره‌های متوالی آموزش/آزمون؛ در هر پنجره سیگنال با `signal_fn` با داده تا پایان همان پنجره ساخته و فقط روی بخش آزمون اجرا می‌شود تا بیش‌برازش (overfitting) مشخص شود |
 | `reporting.export_report_excel(frames, path, title="")` | نوشتن چند DataFrame در شیت‌های جدا در یک فایل Excel؛ مسیر فایل برمی‌گردد |
 | `reporting.export_report_html(frames, path, title="گزارش Alinvest-Core", summary=None)` | نوشتن یک صفحهٔ HTML خودایستا (بدون فایل جانبی) از چند جدول و خلاصهٔ آماری؛ مسیر فایل برمی‌گردد |
 
@@ -596,7 +599,7 @@ cash = cp.cash_flow_statement("فولاد")
 
 | تابع | توضیح مالی |
 |---|---|
-| `ttm_income(symbol, consolidated=False)` → `TTMIncome \| None` | سود و زیان **دوازده‌ماههٔ اخیر (TTM)** از جدیدترین گزارش نماد: ترکیب چهار دورهٔ سه‌ماهه (یا سالانه + میان‌دوره‌ای)؛ مبنای P/E واقعی (قیمت ÷ سود ۱۲ماهه)؛ اگر داده کافی نباشد `None` برمی‌گردد |
+| `ttm_income(symbol, consolidated=False)` → `TTMIncome \| None` | سود و زیان **دوازده‌ماههٔ اخیر (TTM)** از جدیدترین گزارش نماد: سال مالی کامل قبل + دورهٔ جاری − دورهٔ مشابه سال قبل؛ مبنای P/E واقعی (قیمت ÷ سود ۱۲ماهه)؛ نبود گزارش `None` و ستون‌های ناکافی `DataSourceError` می‌دهد |
 | `compute_ttm(report, annual_report=None)` → `TTMIncome` | محاسبهٔ TTM از گزارش‌های سود و زیانِ از پیش دریافت‌شده (بدون درخواست شبکهٔ تازه) |
 | `financial_snapshot(symbol, max_reports=1, include_ownership=False)` → `list[FinancialSnapshot]` | برای هر دوره (تا `max_reports`) صورت‌های مالی اصلی یک نماد را با هم برمی‌گرداند؛ ورودی یک‌جای تحلیل بنیادی و `analyze_set` |
 
@@ -667,13 +670,80 @@ facade اصلی برای شروع سریع:
 ```python
 from alinvest_codal import Codal
 
-bot = Codal()
-reports = bot.income_statement("فولاد")
+bot = Codal("فولاد", from_jdate="1404/01/01")   # نماد و تاریخ شروع الزامی‌اند
+reports = bot.income_statement()
+letters = bot.letter(limit=10)
+bot.set_issuer("فملی")
 ```
 
 ### نام و سازگاری
 
 نام صحیح برند **Alinvest** است: نام توزیع `Alinvest-Core`، نام ایمپورت `alinvest_codal` و دستور CLI ‏`alinvest-core`. نام قدیمی با املای `Alilnvest` فقط به‌عنوان alias سازگاری نگه داشته شده است (`import alilnvest_codal` و دستور `alilnvest-core` همچنان کار می‌کنند) تا کدهای نوشته‌شده با نسخه‌های قبلی نشکنند؛ در کد جدید همیشه از نام `alinvest_codal` استفاده کنید.
+
+## سود نقدی هر سهم (DPS)
+
+TSETMC این داده را ندارد؛ کتابخانه آن را از فیلد «سود نقدی هر سهم» اطلاعیه‌های **تصمیمات مجمع عمومی عادی** در کدال می‌خواند و هرگز محاسبه یا حدس نمی‌زند.
+
+```python
+from alinvest_codal import tsetmc
+
+dps = tsetmc.get_dps("فولاد", max_years=3)
+print(dps[["fiscal_year_end", "jdate", "dps_after_tax", "eps"]])
+```
+
+| ستون | معنی |
+| --- | --- |
+| `fiscal_year_end` | پایان سال مالی (شمسی) |
+| `date` / `jdate` | تاریخ برگزاری مجمع (میلادی / شمسی)؛ اگر در متن پیدا نشود خالی است |
+| `dps_after_tax` | سود نقدی مصوب هر سهم (ریال) |
+| `eps` | سود خالص هر سهم در همان اطلاعیه (ریال) |
+| `tracing_no` | شمارهٔ اطلاعیه برای تطبیق دستی |
+
+ورودی باید نماد فارسی باشد (نه `inscode`). برای هر سال جدیدترین اطلاعیهٔ دارای این فیلد (مثلاً اصلاحیه) ملاک است. تابع هم‌ارز `dividends.get_dividends` است و `dividends.parse_dividend` محتوای یک شیت را می‌خواند.
+
+## گزارش میان‌دوره‌ای و TTM
+
+```python
+import alinvest_codal as cp
+
+report = cp.find_interim_report("فولاد", "1405/06/31", 6)
+ttm = cp.ttm_income("فولاد")          # consolidated=True برای تلفیقی
+if ttm:
+    print(ttm.period_end, ttm.months, ttm.annual_tracing_no)
+    print(ttm.table)                  # current, prior, last_year, ttm
+```
+
+TTM = سال مالی کامل قبل + دورهٔ جاری − دورهٔ مشابه سال قبل. اگر گزارش میان‌دوره‌ای ستون سال کامل را ندارد (مثلاً بعضی بانک‌ها)، آن رقم از گزارش سالانه خوانده و شمارهٔ آن در `annual_tracing_no` ثبت می‌شود؛ در این حالت رقم سال قبل تجدید ارائه نشده است. ردیف‌های هر سهم و سرمایه محاسبه نمی‌شوند. اگر ستون‌ها قابل تشخیص نباشند `DataSourceError` (یا زیرکلاس `ttm.AnnualColumnMissing`) صادر می‌شود.
+
+## ابزارهای تکمیلی
+
+### اندیکاتورهای تکی
+
+همه در `alinvest_codal.technical` و روی DataFrame قیمت: `sma(df, period=20)`، `ema(df, period=12)`، `rsi(df, period=14)`، `macd(df, fast=12, slow=26, signal=9)`، `bollinger_bands(df, period=20, mult=2.0)`، `atr(df, period=14)`، `stochastic(df, k_period=14, d_period=3)`، `adx(df, period=14)` و `support_resistance(df, window=20)`.
+
+### اصلاحیه‌ها
+
+| تابع (`alinvest_codal.amendments`) | کاربرد |
+| --- | --- |
+| `is_amendment(report)` | آیا گزارش اصلاحیه است |
+| `find_original(current, candidates)` | یافتن اطلاعیهٔ اولیهٔ هم‌دوره و هم‌نوع |
+| `differences(current, original, tolerance=1.0)` | فهرست عددهای تغییرکرده |
+| `compare_with_original(kind, current, original)` | همان مقایسه در قالب `CheckResult` |
+
+### سلامت سرویس و ابزارهای سطح پایین
+
+- `health.health_check()` دسترسی به کدال را بدون پرتاب استثنا می‌سنجد و `health.explain(result)` نتیجه را توضیح می‌دهد.
+- `audit.write_raw(audits, out_dir)` دادهٔ خام حسابرسی را ذخیره می‌کند و `audit.prior_window(period_end)` بازهٔ گزارش سال قبل را می‌دهد.
+- `tsetmc.clear_tsetmc_cache()` کش حل نماد و کش HTTP را پاک می‌کند.
+- `sheets.extract_html_content(html)` جدول‌ها و متن صفحه و `sheets.auditor_text_from_html(html)` متن نظر حسابرس را استخراج می‌کنند.
+- `checks`: `summarize`، `column_layout`، `data_columns`، `column_title`، `period_of`، `index_rows`، `find_exact`، `find_tokens`، `net_profit_row`، `is_direct_method`، `row_key` و `to_number` برای کار مستقیم با ردیف و ستون صورت‌ها.
+- `mcp_server.create_server()` سرور MCP را برای استفادهٔ برنامه‌ای می‌سازد.
+
+## محدودیت‌ها و نکات شبکه
+
+- کدال تعداد درخواست‌ها را محدود می‌کند (HTTP 429). بین اجراهای سنگین فاصله بگذارید یا با `cp.configure(min_delay=3, max_delay=4)` سرعت را کم کنید.
+- کدال گاهی کند است و `NetworkError` با timeout می‌دهد؛ کمی بعد دوباره اجرا کنید.
+- ساختار اطلاعیه‌ها ممکن است تغییر کند؛ عددهای مهم را با `tracing_no` در خود کدال تطبیق دهید.
 
 ## مدیریت خطا و اصول داده
 
@@ -690,7 +760,7 @@ pip install -e ".[test,async]"
 python -m pytest tests -q          # کاملاً آفلاین؛ بدون نیاز به شبکهٔ ایران
 ```
 
-تست‌ها با نمونه‌های واقعی پاسخ‌های TSETMC (ثبت‌شده در پروب ۲۳ دسامبر ۲۰۲۶) نوشته شده‌اند و همهٔ لایه‌ها — از پارسرها تا بک‌تست و CLI — را پوشش می‌دهند (۱۴۴ تست آفلاین پاس و ۱ تست اسکیپ‌شده در نسخهٔ ۲.۳.۰). اسکریپت اسموک زنده در `scripts/live_tsetmc_smoke.py` برای اجرای دستی روی شبکهٔ ایران نگه داشته شده است.
+تست‌ها با نمونه‌های واقعی پاسخ‌های TSETMC (ثبت‌شده در پروب ۲۳ دسامبر ۲۰۲۶) نوشته شده‌اند و همهٔ لایه‌ها — از پارسرها تا بک‌تست و CLI — را پوشش می‌دهند (تست‌های آفلاین). اسکریپت اسموک زنده در `scripts/live_tsetmc_smoke.py` برای اجرای دستی روی شبکهٔ ایران نگه داشته شده است.
 
 تغییرات هر نسخه در `CHANGELOG.md` ثبت می‌شود.
 
@@ -715,7 +785,7 @@ endpointهای TSETMC روی شبکهٔ ایران پاسخ می‌دهند؛ ا
 Piotroski (F-Score نه‌عاملی، ۰ تا ۹) سلامت بنیادی شرکت را می‌سنجد (سودآوری، اهرم/نقدینگی و کارایی عملیاتی) و Altman Z-Score ریسک ورشکستگی را در سه ناحیهٔ `distress` / `grey` / `safe` دسته‌بندی می‌کند؛ هر دو در `alinvest_codal.fundamental` با دادهٔ واقعی صورت‌ها کار می‌کنند و عاملِ بدون داده را در خروجی اعلام می‌کنند.
 
 **بک‌تست این کتابخانه look-ahead دارد؟**
-نه؛ سیگنال پایان روز `t` در بازشدن روز `t+1` اجرا می‌شود، کارمزد درصدی اعمال می‌شود و `walk_forward` هم سیگنال را فقط روی بخش آموزش می‌سازد. برای استراتژی چندنمادی از `run_portfolio_backtest` با وزن برابر استفاده کنید.
+نه؛ سیگنال پایان روز `t` در بازشدن روز `t+1` اجرا می‌شود، کارمزد درصدی اعمال می‌شود و `walk_forward` هم سیگنال را با داده تا پایان همان پنجره می‌سازد. برای استراتژی چندنمادی از `run_portfolio_backtest` با وزن برابر استفاده کنید.
 
 **قیمت تعدیل‌شده برای تحلیل تکنیکال لازم است؟**
 برای نمودار و بک‌تست بله؛ افزایش سرمایه و سود نقدی قیمت را دچار گسست می‌کنند. `get_price_history(..., adjust="gap")` تعدیل شکاف و `adjust.apply_full_adjustment` تعدیل کامل (شکاف + افزایش سرمایه + سود نقدی) را می‌دهند.
@@ -739,7 +809,7 @@ Alinvest-Core یک پروژهٔ متن‌باز و رایگان است و نگه
 
 | مشخصات | مقدار |
 |---|---|
-| نسخه | `2.3.1` |
+| نسخه | `2.3.2` |
 | نام پروژه | `Alinvest-Core` |
 | نام پکیج | `Alinvest-Core` |
 | نام ماژول پایتون | `alinvest_codal` |

@@ -80,7 +80,6 @@ _URL_INST_VALUE = _BASE + "/tsev2/data/InstValue.aspx?t=a"
 # --- endpointهای جدید نسخهٔ ۲.۱ (همه با پروب آنلاین ۲۰۲۶-۱۲-۲۳ تأیید شدند) ---
 _URL_CLIENT_TYPE_HISTORY = _CDN + "/api/ClientType/GetClientTypeHistory/{inscode}"
 _URL_SHARE_CHANGE = _CDN + "/api/Instrument/GetInstrumentShareChange/{inscode}"
-_URL_DPS = _CDN + "/api/Instrument/GetInstrumentDPS/{inscode}"
 _URL_DAILY_LIST = _CDN + "/api/ClosingPrice/GetClosingPriceDailyList/{inscode}/0"
 _URL_CLOSING_INFO = _CDN + "/api/ClosingPrice/GetClosingPriceInfo/{inscode}"
 _URL_TRADE_INTRADAY = _CDN + "/api/Trade/GetTradeIntraDay/{inscode}"
@@ -827,40 +826,19 @@ def get_share_changes(symbol: str, *, use_cache: bool = True) -> pd.DataFrame:
     return _parse_share_changes(payload)
 
 
-def get_dps(symbol: str, *, use_cache: bool = True) -> pd.DataFrame:
-    """سود نقدی هر سهم (DPS) پس از مالیات برای یک نماد.
+def get_dps(symbol: str, *, use_cache: bool = True, max_years: int = 3) -> pd.DataFrame:
+    """سود نقدی هر سهم (DPS) از تصمیمات مجمع در کدال.
 
-    شفافیت: در پروب آنلاین ۲۰۲۶-۱۲-۲۳ این endpoint برای فولاد با HTTP 404
-    برگشت. اگر سرور ۴۰۴ بدهد، استثنای ``CodalNotFoundError`` پرتاب می‌شود تا
-    مصرف‌کننده بداند داده در دسترس نیست؛ هرگز ردیف ساختگی ساخته نمی‌شود.
-    ستون‌ها: ``date, jdate, dps_after_tax`` (+ ``source, fetched_at``).
+    TSETMC این داده را ندارد؛ نام تابع و ستون‌های ``date, jdate,
+    dps_after_tax`` برای سازگاری حفظ شده‌اند. جزئیات در
+    ``alinvest_codal.dividends.get_dividends``.
     """
-    inscode, _ = _resolve_inscodes(symbol)
-    url = _URL_DPS.format(inscode=inscode)
-    try:
-        payload = _get_json(url, cache_ttl=_TTL_DAY, use_cache=use_cache)
-    except Exception as exc:
-        # فقط «نبود داده» (404 یا پاسخ خالی سرور) به CodalNotFoundError تبدیل
-        # می‌شود؛ خطای شبکه/پارس پنهان نمی‌شود تا قابل ردیابی بماند.
-        msg = str(exc)
-        if "404" in msg or "Not Found" in msg or "empty" in msg.lower() or "خالی" in msg:
-            raise CodalNotFoundError(
-                f"DPS برای نماد «{symbol}» در دسترس نیست ({type(exc).__name__})",
-                symbol=symbol, url=url) from exc
-        raise
-    rows = (payload or {}).get("instrumentDPS") or []
-    if not rows:
-        return pd.DataFrame(columns=["date", "jdate", "dps_after_tax", "source", "fetched_at"])
-    df = pd.DataFrame(rows)
-    out = pd.DataFrame()
-    out["date"] = pd.to_datetime(df.get("dEven").map(_d_even_to_date), errors="coerce") if "dEven" in df.columns else pd.NaT
-    out["dps_after_tax"] = pd.to_numeric(df.get("priceAfterTax"), errors="coerce")
-    out = out.dropna(subset=["date"]).sort_values("date").reset_index(drop=True)
-    if not out.empty:
-        out = _add_jdate(out)
-        out["source"] = SOURCE_TSETMC
-        out["fetched_at"] = _now_iso()
-    return out
+    from .dividends import get_dividends
+
+    if str(symbol).strip().isdigit():
+        raise ValueError("get_dps حالا از کدال می‌خواند؛ به‌جای inscode نماد فارسی بدهید")
+
+    return get_dividends(symbol, max_years=max_years, use_cache=use_cache)
 
 
 def _parse_daily_list(payload: Any) -> pd.DataFrame:
