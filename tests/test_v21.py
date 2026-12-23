@@ -390,7 +390,7 @@ def test_dividend_yield():
 def test_package_v21_exports_and_backcompat():
     import alinvest_codal as pkg
 
-    assert pkg.__version__ == "2.3.2"
+    assert pkg.__version__ == "2.3.3"
     for name in ("quant", "stream", "get_client_type_history", "get_share_changes",
                  "get_dps", "get_daily_list", "apply_gap_adjustment",
                  "compute_money_flow", "compute_movement_power", "detect_swing_legs",

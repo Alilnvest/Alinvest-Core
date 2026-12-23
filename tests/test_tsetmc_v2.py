@@ -298,7 +298,7 @@ def test_screen_tablou_filters():
 def test_package_v2_exports_and_backcompat():
     import alinvest_codal as pkg
 
-    assert pkg.__version__ == "2.3.2"
+    assert pkg.__version__ == "2.3.3"
     for name in ("tsetmc", "tablou", "technical", "fundamental", "screening",
                  "resolve_symbol", "get_price_history", "scan_market"):
         assert hasattr(pkg, name), name

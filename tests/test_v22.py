@@ -227,13 +227,13 @@ def test_cli_parser_and_version(capsys):
     assert args.command == "history" and args.adjust == "gap"
     assert main(["version"]) == 0
     out = capsys.readouterr().out.strip()
-    assert out == "2.3.2"
+    assert out == "2.3.3"
 
 
 def test_package_v22_exports():
     import alinvest_codal as pkg
 
-    assert pkg.__version__ == "2.3.2"
+    assert pkg.__version__ == "2.3.3"
     for name in ("adjust", "quality", "events", "backtest", "warehouse", "alerts",
                  "apply_full_adjustment", "validate_history", "quality_score",
                  "build_event_calendar", "run_backtest", "BacktestConfig",
