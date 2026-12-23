@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Alinvest-Core"
+version = "2.3.0"
+description = "Alinvest-Core — Python library for Iranian stock market (Codal + TSETMC): financial statements, tablou, smart money, technical & fundamental analysis, screening, backtesting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["alinvest", "codal", "tsetmc", "iran", "bourse", "tehran-stock-exchange", "financial-statements", "pandas", "tablou", "smart-money", "technical-analysis", "fundamental-analysis", "stock-screening", "backtesting", "persian"]
+authors = [{name = "Alinvest"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "requests>=2.28",
+  "pandas>=2.0",
+  "lxml>=5.0",
+  "beautifulsoup4>=4.11",
+  "openpyxl>=3.1",
+  "xlrd>=2.0.1",
+  "jdatetime>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alinvest/Alinvest-Core"
+Repository = "https://github.com/Alinvest/Alinvest-Core"
+"Bug Tracker" = "https://github.com/Alinvest/Alinvest-Core/issues"
+
+[project.optional-dependencies]
+# فقط برایِ CodalHTTPClient/Codal facade و توابعِ async لازمه -- بقیه‌ی کتابخانه
+# (income_statement/balance_sheet/search_letters/...) کاملاً بر پایه‌یِ requests
+# کار می‌کنه و بدونِ httpx هم نصب/ایمپورت/اجرا می‌شه.
+async = ["httpx>=0.27"]
+parquet = ["pyarrow>=14"]
+quality = ["ruff>=0.6", "mypy>=1.11", "httpx>=0.27"]
+test = ["pytest>=8"]
+mcp = ["mcp>=1.28.1,<2"]
+
+[project.scripts]
+alinvest-codal-mcp = "alinvest_codal.mcp_server:main"
+alinvest-core-mcp = "alinvest_codal.mcp_server:main"
+alinvest-core = "alinvest_codal.cli:main"
+# سازگاری با نام قدیمی (Alilnvest) تا کدهای قبلی نشکنند:
+alilnvest-codal-mcp = "alinvest_codal.mcp_server:main"
+alilnvest-core-mcp = "alinvest_codal.mcp_server:main"
+alilnvest-core = "alinvest_codal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alinvest_codal = ["py.typed"]
+alilnvest_codal = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# The package initializer intentionally imports the legacy API before adding
+# compatibility aliases at the package boundary.
+"src/alinvest_codal/__init__.py" = ["E402"]
