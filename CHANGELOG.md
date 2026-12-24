@@ -1,3 +1,9 @@
+## 2.5.0
+
+- `symbol_summary` و دستور `alinvest-core summary`؛ `get_instrument_info` کلید `total_shares` هم دارد.
+- دستور `alinvest-core doctor` برای بررسی زندهٔ منابع داده.
+- اجرای خودکار تست‌ها در GitHub Actions.
+
 ## 2.4.0
 
 - **تغییر ناسازگار:** بستهٔ سازگاری `alilnvest_codal` و دستورهای `alilnvest-*` حذف شدند، چون با کتابخانهٔ `Alilnvest-Codal` تداخل داشتند. اگر هر دو را نصب دارید، بعد از ارتقا اجرا کنید: `pip install --force-reinstall --no-deps Alilnvest-Codal`

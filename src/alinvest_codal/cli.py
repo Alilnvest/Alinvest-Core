@@ -90,6 +90,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default="report.html")
     p.add_argument("--max-pe", type=float, default=None)
 
+    p = sub.add_parser("doctor", help="بررسی سلامت کدال و TSETMC")
+    p.add_argument("symbol", nargs="?", default="فولاد")
+
+    p = sub.add_parser("summary", help="خلاصهٔ یک‌صفحه‌ای نماد")
+    p.add_argument("symbol")
+    p.add_argument("--consolidated", action="store_true")
+
     sub.add_parser("version", help="نمایش نسخهٔ کتابخانه")
     return parser
 
@@ -97,6 +104,15 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     from . import _version
+
+    if args.command == "doctor":
+        from . import doctor
+        return doctor.report(doctor.run(args.symbol))
+
+    if args.command == "summary":
+        from .summary import format_summary, symbol_summary
+        print(format_summary(symbol_summary(args.symbol, consolidated=args.consolidated)))
+        return 0
 
     if args.command == "download":
         from .bulk import download_symbols

@@ -302,6 +302,7 @@ def get_instrument_info(symbol: str) -> dict[str, Any]:
         "eps_estimated": _to_float(eps.get("estimatedEPS")),
         "eps_value": _to_float(eps.get("epsValue")),
         "sector_pe": _to_float(eps.get("sectorPE")),
+        "total_shares": _to_float(info.get("zTitad")),
         "psr": _to_float(eps.get("psr")),
         "sector_code": (sector.get("cSecVal") or "").strip() or None,
         "sector_name": sector.get("lSecVal") or None,
