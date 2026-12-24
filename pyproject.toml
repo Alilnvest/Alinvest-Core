@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "Alinvest-Core"
-version = "2.3.3"
+version = "2.4.0"
 description = "Alinvest-Core — Python library for Iranian stock market (Codal + TSETMC): financial statements, tablou, smart money, technical & fundamental analysis, screening, backtesting"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -50,17 +50,12 @@ mcp = ["mcp>=1.28.1,<2"]
 alinvest-codal-mcp = "alinvest_codal.mcp_server:main"
 alinvest-core-mcp = "alinvest_codal.mcp_server:main"
 alinvest-core = "alinvest_codal.cli:main"
-# سازگاری با نام قدیمی (Alilnvest) تا کدهای قبلی نشکنند:
-alilnvest-codal-mcp = "alinvest_codal.mcp_server:main"
-alilnvest-core-mcp = "alinvest_codal.mcp_server:main"
-alilnvest-core = "alinvest_codal.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 alinvest_codal = ["py.typed"]
-alilnvest_codal = ["py.typed"]
 
 [tool.ruff]
 target-version = "py310"

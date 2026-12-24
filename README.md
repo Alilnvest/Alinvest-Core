@@ -14,6 +14,14 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10 به بالا">
 </p>
 
+<p align="center">
+  <a href="https://daramet.com/Alilnvest">
+    <img src="https://img.shields.io/badge/حمایت%20از%20توسعه-Alinvest-159e89" alt="حمایت از توسعهٔ Alinvest">
+  </a>
+  <br>
+  <a href="https://daramet.com/Alilnvest">حمایت مالی از توسعهٔ پروژه</a>
+</p>
+
 **کلیدواژه‌ها:** کتابخانه پایتون بورس ایران، دانلود داده بورس با پایتون، کدال codal.ir، تی‌اس‌ای‌ام‌سی TSETMC، تابلوخوانی بورس، پول هوشمند، ورود پول حقیقی، قدرت خریدار حقیقی، سرانه خرید و فروش حقیقی، تاریخچه حقیقی حقوقی، تحلیل تکنیکال بورس (RSI، MACD، میانگین متحرک)، تحلیل بنیادی سهام (P/E، EPS، DPS)، اسکرینر سهام، فیلتر صف خرید و فروش، تعدیل قیمت سهام، افزایش سرمایه، سود نقدی DPS، بک‌تست استراتژی معاملاتی، کندل دقیقه‌ای، صورت‌های مالی، `pip install Alinvest-Core` — Iran stock market, Tehran Stock Exchange, Codal financial statements, TSETMC API, stock screening, backtesting
 
 نسخهٔ فعلی: **2.3.2** — سازگار با Python 3.10 به بالا. همهٔ APIهای نسخه‌های ۱.x و ۲.x بدون تغییر باقی مانده‌اند. راهنمای تفصیلی ماژول‌های بازار در [CORE_V2_FA.md](CORE_V2_FA.md) و جزئیات کامل API کدال در [README_Codal_FA_legacy.md](README_Codal_FA_legacy.md) آمده است.
@@ -53,6 +61,7 @@
 - [این کتابخانه چه کار می‌کند؟](#این-کتابخانه-چه-کار-می‌کند)
 - [قابلیت‌ها در یک نگاه](#قابلیت‌ها-در-یک-نگاه)
 - [نصب](#نصب)
+- [نصب روی گوشی اندروید](#نصب-روی-گوشی-اندروید-termux-و-ubuntu)
 - [شروع سریع](#شروع-سریع)
 - [ماژول‌های بازار](#ماژول‌های-بازار)
   - [دادهٔ بازار TSETMC](#دادهٔ-بازار-tsetmc)
@@ -123,6 +132,55 @@ python -m pytest tests -q
 ```
 
 وابستگی‌های اصلی سبک‌اند (`requests`، `pandas`، `lxml`، `beautifulsoup4`، `openpyxl`، `xlrd`، `jdatetime`) تا کتابخانه روی Termux و ARM هم بدون دردسر اجرا شود. هیچ وابستگی سنگین تحلیلی (مثل TA-Lib) لازم نیست.
+
+## نصب روی گوشی اندروید (Termux و Ubuntu)
+
+به Python 3.10 یا بالاتر نیاز است. مسیر پیشنهادی و آزمایش‌شده، Ubuntu داخل Termux (proot) روی ARM64 است.
+
+### Ubuntu داخل Termux (پیشنهادی)
+
+```bash
+pkg update && pkg upgrade -y
+pkg install proot-distro -y
+proot-distro install ubuntu
+proot-distro login ubuntu
+
+# از اینجا داخل Ubuntu
+apt update && apt upgrade -y
+apt install python3 python3-pip python3-venv git -y
+python3 -m venv ~/alinvest-env
+source ~/alinvest-env/bin/activate
+python -m pip install Alinvest-Core
+```
+
+### Termux بدون Ubuntu
+
+بسته‌های سنگین را از مخزن خود Termux نصب کنید تا روی گوشی کامپایل نشوند (در Termux خود pip را ارتقا ندهید):
+
+```bash
+pkg update && pkg upgrade -y
+pkg install python git tur-repo -y
+pkg install python-numpy python-pandas python-lxml -y
+pip install Alinvest-Core
+```
+
+### بررسی نصب
+
+```bash
+python -c "import alinvest_codal as cp; print('Alinvest-Core', cp.__version__)"
+```
+
+### نمادهای کند کدال
+
+اگر برای بعضی نمادها (مثلاً بانک‌ها) خطای timeout گرفتید، مهلت را بیشتر کنید:
+
+```python
+import alinvest_codal as cp
+
+cp.configure(timeout=120)
+```
+
+یا پیش از اجرای برنامه متغیر محیطی `CODAL_TIMEOUT=120` را تنظیم کنید.
 
 ## شروع سریع
 
@@ -678,7 +736,7 @@ bot.set_issuer("فملی")
 
 ### نام و سازگاری
 
-نام صحیح برند **Alinvest** است: نام توزیع `Alinvest-Core`، نام ایمپورت `alinvest_codal` و دستور CLI ‏`alinvest-core`. نام قدیمی با املای `Alilnvest` فقط به‌عنوان alias سازگاری نگه داشته شده است (`import alilnvest_codal` و دستور `alilnvest-core` همچنان کار می‌کنند) تا کدهای نوشته‌شده با نسخه‌های قبلی نشکنند؛ در کد جدید همیشه از نام `alinvest_codal` استفاده کنید.
+نام توزیع `Alinvest-Core`، نام ایمپورت `alinvest_codal` و دستور CLI ‏`alinvest-core` است. از نسخهٔ 2.4.0 نام قدیمی `alilnvest_codal` از این بسته حذف شده تا با کتابخانهٔ مستقل `Alilnvest-Codal` تداخل نکند؛ در کدهای قدیمی ایمپورت را به `alinvest_codal` تغییر دهید.
 
 ## سود نقدی هر سهم (DPS)
 
@@ -778,7 +836,7 @@ python -m pytest tests -q          # کاملاً آفلاین؛ بدون نیا
 **آیا به اینترنت خارج از ایران نیاز دارد؟**
 endpointهای TSETMC روی شبکهٔ ایران پاسخ می‌دهند؛ از خارج از ایران ممکن است در دسترس نباشند.
 
-**نام ایمپورت چیست؟**
+**نام ایمپورت چیست؟** `alinvest_codal`.
 `alinvest_codal` — نام قدیمی `alilnvest_codal` هم به‌عنوان alias سازگاری کار می‌کند.
 
 **امتیاز Piotroski و Altman Z-Score چه کاربردی دارند؟**

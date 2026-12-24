@@ -199,7 +199,7 @@ def test_cli_v23_commands(capsys, monkeypatch):
     from alinvest_codal.intraday import CANDLE_COLUMNS
 
     assert cli.main(["version"]) == 0
-    assert capsys.readouterr().out.strip() == "2.3.3"
+    assert capsys.readouterr().out.strip() == "2.4.0"
 
     fake_candles = pd.DataFrame(columns=CANDLE_COLUMNS)
     monkeypatch.setattr("alinvest_codal.intraday.get_intraday_candles", lambda *a, **k: fake_candles)
@@ -215,7 +215,7 @@ def test_cli_v23_commands(capsys, monkeypatch):
 def test_package_v23_exports():
     import alinvest_codal as pkg
 
-    assert pkg.__version__ == "2.3.3"
+    assert pkg.__version__ == "2.4.0"
     for name in ("bulk", "intraday", "portfolio", "reporting",
                  "download_symbols", "download_market", "BulkDownloadReport",
                  "ticks_to_candles", "get_intraday_candles",
