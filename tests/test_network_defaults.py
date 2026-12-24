@@ -40,8 +40,8 @@ def test_search_does_not_apply_automatic_symbol_pause(monkeypatch):
 def test_shared_http_rate_default_is_one_request_per_second():
     http_module = importlib.import_module("alinvest_codal.http")
 
-    assert http_module.DEFAULT_MIN_DELAY == 1.0
-    assert http_module.DEFAULT_MAX_DELAY == 1.0
+    assert http_module.DEFAULT_MIN_DELAY == 1.5
+    assert http_module.DEFAULT_MAX_DELAY == 2.5
 
 
 def test_configured_timeout_reaches_requests(monkeypatch):

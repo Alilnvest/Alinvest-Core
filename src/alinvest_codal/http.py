@@ -72,8 +72,8 @@ TIMEOUT = DEFAULT_TIMEOUT
 # نرخ پیش‌فرض محافظه‌کارانه: شروع هر درخواست شبکه دست‌کم یک ثانیه با درخواست قبلی
 # فاصله دارد. فراخواننده می‌تواند از configure(...) یا متغیرهای محیطی تغییرش دهد؛
 # تنظیمِ صفر برای min_delay و max_delay محدودیت سرعت را صریحاً خاموش می‌کند.
-DEFAULT_MIN_DELAY = 1.0
-DEFAULT_MAX_DELAY = 1.0
+DEFAULT_MIN_DELAY = 1.5
+DEFAULT_MAX_DELAY = 2.5
 MIN_DELAY = _env_delay("CODAL_MIN_DELAY", DEFAULT_MIN_DELAY)
 MAX_DELAY = max(MIN_DELAY, _env_delay("CODAL_MAX_DELAY", DEFAULT_MAX_DELAY))
 # اگر کاربر فقط سقف را (مثلاً صفر) تعیین کرده باشد، کف پیش‌فرض نباید آن را بی‌اثر کند.
@@ -95,8 +95,8 @@ MAX_TOTAL_RETRY_DELAY_SECONDS = 30  # سقفِ مجموعِ زمانِ صبر ب
 CIRCUIT_COOLDOWN_SECONDS = 0.0
 # بعد از هر 429، فاصله‌ی بین *همه‌ی* درخواست‌ها برای مدتی بیشتر می‌شود (throttleِ تطبیقی).
 # قبلاً بعد از 429 با همان سرعتِ قبلی ادامه می‌دادیم و جست‌وجوی بعدی هم 429 می‌گرفت.
-RATE_LIMIT_MIN_INTERVAL = 0.0
-RATE_LIMIT_PENALTY_SECONDS = 0.0
+RATE_LIMIT_MIN_INTERVAL = 5.0
+RATE_LIMIT_PENALTY_SECONDS = 120.0
 
 # کش GET با TTL و سقفِ تعداد (LRU). نکته: هر ورودی ممکن است چند صد کیلوبایت پاسخ باشد.
 CACHE_ENABLED = True

@@ -8,7 +8,7 @@
   <a href="https://pypi.org/project/Alinvest-Core/"><img src="https://img.shields.io/pypi/v/Alinvest-Core?label=PyPI&color=blue" alt="نسخه در PyPI"></a>
   <a href="https://pypi.org/project/Alinvest-Core/"><img src="https://img.shields.io/pypi/pyversions/Alinvest-Core" alt="نسخه‌های پشتیبانی‌شده Python"></a>
   <a href="https://github.com/Alilnvest/Alinvest-Core"><img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" alt="مخزن GitHub"></a>
-  <img src="https://img.shields.io/badge/Version-2.3.2-green" alt="نسخه 2.3.2">
+  <img src="https://img.shields.io/badge/Version-2.6.0-green" alt="نسخه 2.6.0">
   <img src="https://img.shields.io/badge/Data-Codal_%2B_TSETMC-orange" alt="منبع داده: کدال و TSETMC">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="مجوز MIT">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10 به بالا">
@@ -24,7 +24,7 @@
 
 **کلیدواژه‌ها:** کتابخانه پایتون بورس ایران، دانلود داده بورس با پایتون، کدال codal.ir، تی‌اس‌ای‌ام‌سی TSETMC، تابلوخوانی بورس، پول هوشمند، ورود پول حقیقی، قدرت خریدار حقیقی، سرانه خرید و فروش حقیقی، تاریخچه حقیقی حقوقی، تحلیل تکنیکال بورس (RSI، MACD، میانگین متحرک)، تحلیل بنیادی سهام (P/E، EPS، DPS)، اسکرینر سهام، فیلتر صف خرید و فروش، تعدیل قیمت سهام، افزایش سرمایه، سود نقدی DPS، بک‌تست استراتژی معاملاتی، کندل دقیقه‌ای، صورت‌های مالی، `pip install Alinvest-Core` — Iran stock market, Tehran Stock Exchange, Codal financial statements, TSETMC API, stock screening, backtesting
 
-نسخهٔ فعلی: **2.3.2** — سازگار با Python 3.10 به بالا. همهٔ APIهای نسخه‌های ۱.x و ۲.x بدون تغییر باقی مانده‌اند. راهنمای تفصیلی ماژول‌های بازار در [CORE_V2_FA.md](CORE_V2_FA.md) و جزئیات کامل API کدال در [README_Codal_FA_legacy.md](README_Codal_FA_legacy.md) آمده است.
+نسخهٔ فعلی: **2.6.0** — سازگار با Python 3.10 به بالا. همهٔ APIهای نسخه‌های ۱.x و ۲.x بدون تغییر باقی مانده‌اند. راهنمای تفصیلی ماژول‌های بازار در [CORE_V2_FA.md](CORE_V2_FA.md) و جزئیات کامل API کدال در [README_Codal_FA_legacy.md](README_Codal_FA_legacy.md) آمده است.
 
 ## این کتابخانه چه کار می‌کند؟
 
@@ -184,6 +184,25 @@ cp.configure(timeout=120)
 ```
 
 یا پیش از اجرای برنامه متغیر محیطی `CODAL_TIMEOUT=120` را تنظیم کنید.
+
+## راهنمای ایمپورت
+
+```python
+import alinvest_codal as cp                    # توابع پرکاربرد
+from alinvest_codal import tsetmc, tablou      # کار تخصصی بر اساس حوزه
+
+income = cp.income_statement("فولاد")
+clients = tsetmc.get_client_type_history("فولاد")
+prices = tsetmc.get_price_history("فولاد")
+flow = tablou.compute_money_flow_series(clients, prices)
+```
+
+| حوزه | ماژول‌ها |
+| --- | --- |
+| کدال | `search`، `discovery`، `api`، `reports`، `monthly`، `sheets`، `funds`، `checks`، `audit`، `ttm`، `dividends` |
+| بازار | `tsetmc`، `intraday`، `stream`، `bulk` |
+| تابلوخوانی و تحلیل | `tablou`، `quant`، `technical`، `fundamental`، `screening`، `summary` |
+| اجرا | `adjust`، `quality`، `events`، `backtest`، `portfolio`، `warehouse`، `alerts`، `reporting` |
 
 ## شروع سریع
 
@@ -831,6 +850,10 @@ alinvest-core doctor وبملت
 - کدال گاهی کند است و `NetworkError` با timeout می‌دهد؛ کمی بعد دوباره اجرا کنید.
 - ساختار اطلاعیه‌ها ممکن است تغییر کند؛ عددهای مهم را با `tracing_no` در خود کدال تطبیق دهید.
 
+### فاصلهٔ امن درخواست‌ها
+
+برای کم‌کردن خطر محدودشدن IP، بین درخواست‌ها ۱٫۵ تا ۲٫۵ ثانیه فاصله است و بعد از HTTP 429 تا دو دقیقه دست‌کم ۵ ثانیه می‌شود. این فاصله روی TSETMC هم اعمال می‌شود، پس دانلود گروهی کندتر است. تغییر آن: `cp.configure(min_delay=3, max_delay=4)`. کدال سقف رسمی اعلام نکرده و هیچ مقداری مصونیت را تضمین نمی‌کند.
+
 ## مدیریت خطا و اصول داده
 
 - همهٔ خطاهای کتابخانه از `CodalError` ارث می‌برند و فیلدهای ساخت‌یافته (`symbol`، `url`، `tracing_no`، `status_code`) دارند؛ متن پیام فارسی است ولی برای تصمیم‌گیری برنامه‌نویسی‌شده روی متن پیام پارس نکنید. زیرکلاس‌ها (ماژول `exceptions`): `CodalNotFoundError`، `DataSourceError`، `CodalParsingError`، `NetworkError`، `CodalNetworkError`، `RateLimitError`، `SymbolNotFoundError`، `ExcelParseError` و هشدار `NewerReportSkippedWarning`.
@@ -867,7 +890,7 @@ python -m pytest tests -q          # کاملاً آفلاین؛ بدون نیا
 endpointهای TSETMC روی شبکهٔ ایران پاسخ می‌دهند؛ از خارج از ایران ممکن است در دسترس نباشند.
 
 **نام ایمپورت چیست؟** `alinvest_codal`.
-`alinvest_codal` — نام قدیمی `alilnvest_codal` هم به‌عنوان alias سازگاری کار می‌کند.
+`alinvest_codal`.
 
 **امتیاز Piotroski و Altman Z-Score چه کاربردی دارند؟**
 Piotroski (F-Score نه‌عاملی، ۰ تا ۹) سلامت بنیادی شرکت را می‌سنجد (سودآوری، اهرم/نقدینگی و کارایی عملیاتی) و Altman Z-Score ریسک ورشکستگی را در سه ناحیهٔ `distress` / `grey` / `safe` دسته‌بندی می‌کند؛ هر دو در `alinvest_codal.fundamental` با دادهٔ واقعی صورت‌ها کار می‌کنند و عاملِ بدون داده را در خروجی اعلام می‌کنند.
@@ -897,7 +920,7 @@ Alinvest-Core یک پروژهٔ متن‌باز و رایگان است و نگه
 
 | مشخصات | مقدار |
 |---|---|
-| نسخه | `2.3.2` |
+| نسخه | `2.6.0` |
 | نام پروژه | `Alinvest-Core` |
 | نام پکیج | `Alinvest-Core` |
 | نام ماژول پایتون | `alinvest_codal` |

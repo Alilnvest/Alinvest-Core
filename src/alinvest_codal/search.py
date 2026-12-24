@@ -55,6 +55,25 @@ def _letter_matches(letter: Letter, query: str, *, strict: bool) -> bool:
     return normalize_fa(letter.symbol) == query_norm or normalize_fa(letter.company_name) == query_norm
 
 
+def resolve_codal_symbol(symbol: str) -> str:
+    """املای رسمی نماد در کدال (مثلاً «نیروترانسفو» ← «نیرو ترانسفو»).
+
+    فقط وقتی دقیقاً یک نماد با همین حروف (بدون توجه به فاصله و نیم‌فاصله) وجود
+    داشته باشد عوض می‌شود؛ در غیر این صورت یا هنگام خطا همان ورودی برمی‌گردد.
+    """
+    from .discovery import find_companies
+
+    def key(text: str) -> str:
+        return normalize_fa(text).replace("\u200c", "").replace("\u200f", "").replace("\u200e", "")
+
+    try:
+        wanted = key(symbol)
+        matches = {c.symbol for c in find_companies(symbol, limit=None) if key(c.symbol) == wanted}
+    except Exception:  # نبود فهرست نباید رفتار جست‌وجوی اصلی را عوض کند
+        return symbol
+    return matches.pop() if len(matches) == 1 else symbol
+
+
 def _check_payload(data: Any) -> dict:
     if not isinstance(data, dict):
         raise CodalError(f"ساختارِ پاسخِ کدال غیرمنتظره بود (نوع: {type(data).__name__}).")
@@ -242,6 +261,20 @@ def search_letters(
             SearchProgress(phase="search", page=page, page_count=max(page, 1), scanned=scanned,
                            yielded=yielded_total, done=True)
         )
+
+    if not seen_any_raw:
+        official = resolve_codal_symbol(symbol)
+        if official != symbol:
+            yield from search_letters(
+                official, from_date=from_date, to_date=to_date, category=category,
+                letter_type=letter_type, audited=audited, title_contains=title_contains,
+                letter_code=letter_code, consolidated=consolidated, mains=mains, childs=childs,
+                consolidatable=consolidatable, not_consolidatable=not_consolidatable,
+                publisher_type=publisher_type, company_state=company_state,
+                company_type=company_type, length=length, limit=limit, progress=progress,
+                client=client, use_cache=use_cache, raise_if_empty=raise_if_empty,
+                max_pages=max_pages, strict_symbol=strict_symbol)
+            return
 
     if not seen_any_raw and raise_if_empty:
         raise SymbolNotFoundError(

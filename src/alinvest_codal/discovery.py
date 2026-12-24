@@ -167,6 +167,12 @@ def financial_years(symbol: str) -> list[str]:
     if not isinstance(symbol, str) or not symbol.strip():
         raise ValueError("symbol باید نماد غیرخالی باشد")
     payload = _get_json(FINANCIAL_YEARS, params={"Symbol": symbol.strip()})
+    if payload == []:
+        from .search import resolve_codal_symbol
+
+        official = resolve_codal_symbol(symbol.strip())
+        if official != symbol.strip():
+            payload = _get_json(FINANCIAL_YEARS, params={"Symbol": official})
     if not isinstance(payload, list):
         raise CodalError(f"ساختار فهرست سال‌های مالی برای نماد {symbol!r} غیرمنتظره بود.")
 
