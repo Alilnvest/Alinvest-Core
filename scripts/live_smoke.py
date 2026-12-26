@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 
-import alinvest_codal as cp
+import alinvest as cp
 
 
 def main(symbol: str = "فولاد") -> int:

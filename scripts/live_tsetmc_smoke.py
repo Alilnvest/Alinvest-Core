@@ -13,7 +13,7 @@ import traceback
 
 sys.path.insert(0, "src")
 
-from alinvest_codal import screening, tablou, technical, tsetmc  # noqa: E402
+from alinvest import screening, tablou, technical, tsetmc  # noqa: E402
 
 
 def step(title, fn):

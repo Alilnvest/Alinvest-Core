@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from alinvest_codal import NewerReportSkippedWarning
-from alinvest_codal import reports
-from alinvest_codal.exceptions import DataSourceError, NetworkError
-from alinvest_codal.models import Letter
+from alinvest import NewerReportSkippedWarning
+from alinvest import reports
+from alinvest.exceptions import DataSourceError, NetworkError
+from alinvest.models import Letter
 
 
 def _letter(tracing_no: int, title: str) -> Letter:

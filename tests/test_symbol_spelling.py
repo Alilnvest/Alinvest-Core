@@ -1,6 +1,6 @@
 import requests
 
-from alinvest_codal import discovery, search
+from alinvest import discovery, search
 
 
 def _response(body):

@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import sys
 
-import alinvest_codal as cp
-from alinvest_codal.checks import column_layout
+import alinvest as cp
+from alinvest.checks import column_layout
 
 
 def main(symbol: str) -> int:

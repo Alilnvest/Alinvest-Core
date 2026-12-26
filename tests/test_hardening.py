@@ -1,8 +1,8 @@
 import warnings
 import pytest
 import requests
-import alinvest_codal as cp
-from alinvest_codal import discovery, http, mcp_server, reports, search
+import alinvest as cp
+from alinvest import discovery, http, mcp_server, reports, search
 
 
 def _letter():

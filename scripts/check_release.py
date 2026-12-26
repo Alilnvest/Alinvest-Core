@@ -23,7 +23,7 @@ HISTORY = ("CHANGELOG", "RELEASE_NOTES", "REVIEW")
 
 
 def check(fix: bool = False) -> list[str]:
-    version = re.search(_V, (ROOT / "src/alinvest_codal/_version.py").read_text(encoding="utf-8")).group()
+    version = re.search(_V, (ROOT / "src/alinvest/_version.py").read_text(encoding="utf-8")).group()
     problems = []
     for name, pattern in SPOTS:
         path = ROOT / name
@@ -49,7 +49,7 @@ def check(fix: bool = False) -> list[str]:
         if OLD_IMPORT.search(text):
             problems.append(f"{path.name}: ایمپورت قدیمی alilnvest_codal")
             if fix:
-                text = OLD_IMPORT.sub(r"\1 alinvest_codal", text)
+                text = OLD_IMPORT.sub(r"\1 alinvest", text)
                 path.write_text(text, encoding="utf-8")
         if path.suffix == ".md" and OLD_CLAIM.search(text):
             problems.append(f"{path.name}: ادعا می\u200cکند نام قدیمی هنوز کار می\u200cکند (دستی اصلاح شود)")

@@ -1,8 +1,8 @@
 import pytest
-import alinvest_codal as cp
-from alinvest_codal import discovery
-from alinvest_codal.frames import cells_to_dataframe
-from alinvest_codal.models import FinancialReport
+import alinvest as cp
+from alinvest import discovery
+from alinvest.frames import cells_to_dataframe
+from alinvest.models import FinancialReport
 
 
 def _report(periods, rows, months=6, end="1405/06/31"):

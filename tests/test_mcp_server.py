@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from alinvest_codal import mcp_server as mcp
+from alinvest import mcp_server as mcp
 
 
 def test_module_import_does_not_require_mcp_sdk(monkeypatch):

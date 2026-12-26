@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from alinvest_codal import NewerReportSkippedWarning, reports
-from alinvest_codal.exceptions import DataSourceError
-from alinvest_codal.models import Letter
+from alinvest import NewerReportSkippedWarning, reports
+from alinvest.exceptions import DataSourceError
+from alinvest.models import Letter
 
 
 def _letter(tracing_no: int = 123) -> Letter:
@@ -38,8 +38,8 @@ def _datasource(alias: str) -> dict:
     ],
 )
 def test_statement_kind_never_none(monkeypatch, function, alias, expected):
-    monkeypatch.setattr("alinvest_codal.reports.search_letters", lambda *a, **k: iter([_letter()]))
-    monkeypatch.setattr("alinvest_codal.reports.get_datasource", lambda *a, **k: _datasource(alias))
+    monkeypatch.setattr("alinvest.reports.search_letters", lambda *a, **k: iter([_letter()]))
+    monkeypatch.setattr("alinvest.reports.get_datasource", lambda *a, **k: _datasource(alias))
 
     result = function("نماد", max_reports=1, progress=False)
 
@@ -49,8 +49,8 @@ def test_statement_kind_never_none(monkeypatch, function, alias, expected):
 
 def test_cashflow_rejects_balance_sheet(monkeypatch):
     letter = _letter()
-    monkeypatch.setattr("alinvest_codal.reports.search_letters", lambda *a, **k: iter([letter]))
-    monkeypatch.setattr("alinvest_codal.reports.get_datasource", lambda *a, **k: _datasource("BalanceSheet"))
+    monkeypatch.setattr("alinvest.reports.search_letters", lambda *a, **k: iter([letter]))
+    monkeypatch.setattr("alinvest.reports.get_datasource", lambda *a, **k: _datasource("BalanceSheet"))
 
     with pytest.raises(DataSourceError, match="انتظار cashflow بود، اما balance برگشت"):
         reports.cash_flow_statement("نماد", max_reports=1, progress=False)
@@ -58,9 +58,9 @@ def test_cashflow_rejects_balance_sheet(monkeypatch):
 
 def test_wrong_sheet_is_skipped_and_later_valid_report_is_returned(monkeypatch):
     letters = [_letter(123), _letter(124)]
-    monkeypatch.setattr("alinvest_codal.reports.search_letters", lambda *a, **k: iter(letters))
+    monkeypatch.setattr("alinvest.reports.search_letters", lambda *a, **k: iter(letters))
     monkeypatch.setattr(
-        "alinvest_codal.reports.get_datasource",
+        "alinvest.reports.get_datasource",
         lambda letter, **kwargs: _datasource("BalanceSheet" if letter.tracing_no == 123 else "CashFlow"),
     )
 

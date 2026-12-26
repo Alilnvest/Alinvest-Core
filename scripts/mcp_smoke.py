@@ -18,7 +18,7 @@ from mcp.client.stdio import stdio_client
 async def run(symbol: str) -> int:
     server = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "alinvest_codal.mcp_server"],
+        args=["-m", "alinvest.mcp_server"],
         # فاصلهٔ بیشتر تا آزمون پشت‌سرهم به محدودیت نرخ کدال (429) نخورد.
         env={"CODAL_MIN_DELAY": "3", "CODAL_MAX_DELAY": "4", **os.environ},
     )

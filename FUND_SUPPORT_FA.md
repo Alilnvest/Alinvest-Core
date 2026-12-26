@@ -3,7 +3,7 @@
 از نسخه‌ی 1.8.0 توابع زیر صورتِ موردنظر را از **منوی همان اطلاعیه** پیدا می‌کنند؛ شناسه‌ی شیتِ شرکت‌ها را به صندوق تحمیل نمی‌کنند:
 
 ```python
-import alinvest_codal as cp
+import alinvest as cp
 
 income = cp.fund_income_statement("آسود", max_reports=3)
 net_assets = cp.fund_net_assets("آسود", max_reports=3)

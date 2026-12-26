@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import sys
 
-from alinvest_codal import tsetmc
-from alinvest_codal.exceptions import CodalError
+from alinvest import tsetmc
+from alinvest.exceptions import CodalError
 
 
 def main(symbols: list[str]) -> int:

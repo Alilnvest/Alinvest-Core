@@ -8,3 +8,9 @@ __pycache__/
 .coverage
 htmlcov/
 dps_probe.json
+market_probe.json
+*_probe.json
+seen.json
+portfolio.json
+.env
+.pypirc

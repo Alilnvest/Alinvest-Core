@@ -2,7 +2,7 @@ import inspect
 
 import pandas as pd
 
-from alinvest_codal import cli, summary
+from alinvest import cli, summary
 
 
 def _strict(monkeypatch, module, name, result):

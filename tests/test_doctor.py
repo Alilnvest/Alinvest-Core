@@ -3,7 +3,7 @@ import inspect
 
 import pandas as pd
 
-from alinvest_codal import cli, doctor
+from alinvest import cli, doctor
 
 
 def _strict(monkeypatch, module, name, result):
@@ -26,6 +26,8 @@ def _fake(monkeypatch, live_codes=None, high=100.0):
     _strict(monkeypatch, doctor.discovery, "financial_years", lambda: ["1404/12/29"])
     _strict(monkeypatch, doctor.tsetmc, "resolve_symbol", lambda: info)
     _strict(monkeypatch, doctor.tsetmc, "get_price_history", lambda: pd.DataFrame({"date": [today]}))
+    _strict(monkeypatch, doctor.tsetmc, "get_market_watch_json",
+            lambda: pd.DataFrame({"volume": [1]}))
     _strict(monkeypatch, doctor.tsetmc, "get_indices_live", lambda: pd.DataFrame({"inscode": codes}))
     _strict(monkeypatch, doctor.tsetmc, "get_index_b2_history",
             lambda: pd.DataFrame({"close": [100.0], "high": [high], "low": [high]}))

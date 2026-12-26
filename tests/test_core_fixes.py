@@ -1,13 +1,13 @@
 import pandas as pd
 import pytest
 
-from alinvest_codal import ttm
-from alinvest_codal.adjust import apply_full_adjustment
-from alinvest_codal.backtest import run_backtest
-from alinvest_codal.exceptions import DataSourceError
-from alinvest_codal.frames import cells_to_dataframe
-from alinvest_codal.fundamental import leverage_ratio, profitability_margins
-from alinvest_codal.models import FinancialReport
+from alinvest import ttm
+from alinvest.adjust import apply_full_adjustment
+from alinvest.backtest import run_backtest
+from alinvest.exceptions import DataSourceError
+from alinvest.frames import cells_to_dataframe
+from alinvest.fundamental import leverage_ratio, profitability_margins
+from alinvest.models import FinancialReport
 
 
 def test_gap_already_contains_capital_increase():

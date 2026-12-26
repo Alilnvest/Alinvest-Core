@@ -6,8 +6,8 @@ import datetime as dt
 import pandas as pd
 import pytest
 
-from alinvest_codal import tsetmc as ts
-from alinvest_codal.exceptions import CodalNotFoundError
+from alinvest import tsetmc as ts
+from alinvest.exceptions import CodalNotFoundError
 
 
 # --------------------------------------------------------------------------- #
@@ -160,7 +160,7 @@ def test_parse_best_limits_now():
 
 
 def test_get_best_limits_now_via_mock():
-    import alinvest_codal.tsetmc as m
+    import alinvest.tsetmc as m
     orig = m._get_json
     m._get_json = lambda url, **kw: BEST_LIMITS_NOW_SAMPLE  # type: ignore
     try:
@@ -175,7 +175,7 @@ def test_get_best_limits_now_via_mock():
 def test_parse_indices_live_and_b2_and_overview():
     live = ts._parse_indices_live(INDICES_LIVE_SAMPLE) if hasattr(ts, "_parse_indices_live") else None
     if live is None:
-        import alinvest_codal.tsetmc as m
+        import alinvest.tsetmc as m
         orig = m._get_json
         m._get_json = lambda url, **kw: INDICES_LIVE_SAMPLE  # type: ignore
         try:
@@ -186,7 +186,7 @@ def test_parse_indices_live_and_b2_and_overview():
     assert live.iloc[0]["name"] == "01-زراعت"
     assert live.iloc[0]["value"] == pytest.approx(2243664.27)
 
-    import alinvest_codal.tsetmc as m
+    import alinvest.tsetmc as m
     orig = m._get_json
     m._get_json = lambda url, **kw: INDEX_B2_SAMPLE  # type: ignore
     try:
@@ -213,7 +213,7 @@ def test_parse_market_watch_json_keeps_order_book():
 
 
 def test_get_dps_needs_symbol_not_inscode():
-    import alinvest_codal.tsetmc as m
+    import alinvest.tsetmc as m
     with pytest.raises(ValueError):
         m.get_dps("46348559193224090")
 
@@ -270,7 +270,7 @@ def _flow_frame(n: int = 30) -> pd.DataFrame:
 
 
 def test_compute_money_flow_smart_money_entry():
-    from alinvest_codal.quant import compute_money_flow
+    from alinvest.quant import compute_money_flow
 
     out = compute_money_flow(_flow_frame())
     last = out.iloc[-1]
@@ -281,7 +281,7 @@ def test_compute_money_flow_smart_money_entry():
 
 
 def test_compute_money_flow_zero_count_is_nan_not_zero():
-    from alinvest_codal.quant import compute_money_flow
+    from alinvest.quant import compute_money_flow
 
     df = _flow_frame(5)
     df.loc[0, "individual_buy_count"] = 0
@@ -290,7 +290,7 @@ def test_compute_money_flow_zero_count_is_nan_not_zero():
 
 
 def test_movement_power_uptrend_positive():
-    from alinvest_codal.quant import compute_movement_power
+    from alinvest.quant import compute_movement_power
 
     df = pd.DataFrame({
         "close": [100.0 + i for i in range(80)],
@@ -303,7 +303,7 @@ def test_movement_power_uptrend_positive():
 
 
 def test_detect_swing_legs():
-    from alinvest_codal.quant import detect_swing_legs
+    from alinvest.quant import detect_swing_legs
 
     prices = [100, 110, 120, 110, 100, 90, 100, 115, 130]
     df = pd.DataFrame({"date": pd.date_range("2026-01-01", periods=len(prices), freq="D"),
@@ -320,7 +320,7 @@ def test_detect_swing_legs():
 # اسکرینر صف و جهش تیک                                                        #
 # --------------------------------------------------------------------------- #
 def test_filter_buy_sell_queue_and_tick_surge():
-    from alinvest_codal.screening import (
+    from alinvest.screening import (
         filter_buy_queue, filter_positive_tick_surge, filter_sell_queue,
     )
 
@@ -331,13 +331,13 @@ def test_filter_buy_sell_queue_and_tick_surge():
     synthetic = pd.DataFrame([
         {"symbol": "الف", "inscode": "1", "last_price": 1000, "adj_close": 950,
          "max_price_allowed": 1000, "min_price_allowed": 900,
-         "order_book": [{"zmd": 500, "zmo": 0}]},
+         "order_book": [{"qmd": 500, "qmo": 0}]},
         {"symbol": "ب", "inscode": "2", "last_price": 900, "adj_close": 900,
          "max_price_allowed": 1000, "min_price_allowed": 900,
-         "order_book": [{"zmd": 0, "zmo": 300}]},
+         "order_book": [{"qmd": 0, "qmo": 300}]},
         {"symbol": "ج", "inscode": "3", "last_price": 1020, "adj_close": 1000,
          "max_price_allowed": 1100, "min_price_allowed": 900,
-         "order_book": [{"zmd": 0, "zmo": 0}]},
+         "order_book": [{"qmd": 0, "qmo": 0}]},
     ])
     assert list(filter_buy_queue(synthetic)["symbol"]) == ["الف"]
     assert list(filter_sell_queue(synthetic)["symbol"]) == ["ب"]
@@ -349,7 +349,7 @@ def test_filter_buy_sell_queue_and_tick_surge():
 # استریمر                                                                    #
 # --------------------------------------------------------------------------- #
 def test_market_watcher_events_and_market_open():
-    from alinvest_codal.stream import MarketWatcher, is_market_open
+    from alinvest.stream import MarketWatcher, is_market_open
 
     saturday_10am = dt.datetime(2026, 10, 31, 10, 0)  # شنبه
     friday_10am = dt.datetime(2026, 10, 30, 10, 0)  # جمعه
@@ -361,12 +361,12 @@ def test_market_watcher_events_and_market_open():
     snap1 = pd.DataFrame([{
         "inscode": "1", "symbol": "الف", "last_price": 1000, "adj_close": 990,
         "max_price_allowed": 1000, "min_price_allowed": 900, "volume": 1000,
-        "order_book": [{"zmd": 500, "zmo": 0}],
+        "order_book": [{"qmd": 500, "qmo": 0}],
     }])
     snap2 = pd.DataFrame([{
         "inscode": "1", "symbol": "الف", "last_price": 980, "adj_close": 990,
         "max_price_allowed": 1000, "min_price_allowed": 900, "volume": 1500,
-        "order_book": [{"zmd": 0, "zmo": 10}],
+        "order_book": [{"qmd": 0, "qmo": 10}],
     }])
     e1 = watcher.process_snapshot(snap1)
     e2 = watcher.process_snapshot(snap2)
@@ -379,7 +379,7 @@ def test_market_watcher_events_and_market_open():
 # بنیادی: بازده نقدی و سازگاری کلی                                            #
 # --------------------------------------------------------------------------- #
 def test_dividend_yield():
-    from alinvest_codal.fundamental import dividend_yield
+    from alinvest.fundamental import dividend_yield
 
     dps = pd.DataFrame([{"date": pd.Timestamp("2026-05-01"), "dps_after_tax": 200.0}])
     out = dividend_yield(dps, price=1000)
@@ -388,9 +388,9 @@ def test_dividend_yield():
 
 
 def test_package_v21_exports_and_backcompat():
-    import alinvest_codal as pkg
+    import alinvest as pkg
 
-    assert pkg.__version__ == "2.6.0"
+    assert pkg.__version__ == "3.0.1"
     for name in ("quant", "stream", "get_client_type_history", "get_share_changes",
                  "get_dps", "get_daily_list", "apply_gap_adjustment",
                  "compute_money_flow", "compute_movement_power", "detect_swing_legs",

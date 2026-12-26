@@ -1,14 +1,7 @@
-# Alinvest-Codal — Brand and Distribution Notice
+# Alinvest-Core — Brand and Distribution Notice
 
-این پروژه با نام انتشار **Alinvest-Codal** و برند عمومی **Alinvest** ارائه می‌شود.
+این پروژه با نام انتشار **Alinvest-Core**، نام ایمپورت `alinvest` و برند عمومی **Alinvest** ارائه می‌شود.
 
-نام‌های پیشنهادی رسمی برای خروجی‌ها:
+نام `alinvest_codal` فقط برای سازگاری با برنامه‌های قدیمی حفظ شده است.
 
-- Alinvest Codal Report
-- Alinvest Market Intelligence
-- کانال بله: Alinvest
-- کانال تلگرام: Alinvest
-
-نام `alinvest_codal` فقط برای سازگاری با برنامه‌های قدیمی حفظ شده است و نام محصول جدید نیست.
-
-این notice جایگزین LICENSE نیست. شرایط حقوقی استفاده، کپی، تغییر و توزیع را باید از فایل `LICENSE` بخوانید. برای انتشار عمومی در GitHub، هیچ ادعایی مبنی بر غیرقابل‌کپی‌بودن کد مطرح نمی‌شود؛ کد عمومی قابل مشاهده است. برای حفاظت انحصاری، مخزن خصوصی یا مجوز محدودکنندهٔ بررسی‌شده توسط مشاور حقوقی لازم است.
+این notice جایگزین LICENSE نیست. شرایط استفاده، کپی، تغییر و توزیع در فایل `LICENSE` آمده است.

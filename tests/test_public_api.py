@@ -1,6 +1,6 @@
 import types
 
-import alinvest_codal as cp
+import alinvest as cp
 
 
 def test_every_public_name_resolves_once():

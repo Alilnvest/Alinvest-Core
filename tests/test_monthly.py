@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from alinvest_codal.exceptions import CodalError
-from alinvest_codal.models import FinancialReport, Letter
-from alinvest_codal.monthly import (
+from alinvest.exceptions import CodalError
+from alinvest.models import FinancialReport, Letter
+from alinvest.monthly import (
     find_monthly_letter, get_monthly_activity, latest_monthly_letter,
     list_monthly_letters,
 )
@@ -21,27 +21,27 @@ def _letter(tracing_no: int, title: str) -> Letter:
 
 def test_list_monthly_letters_filters_jalali_period(monkeypatch):
     rows = [_letter(10, "گزارش فعالیت ماهانه ۱۴۰۵/۰۴"), _letter(20, "گزارش فعالیت ماهانه 1405/05")]
-    monkeypatch.setattr("alinvest_codal.monthly.search_letters", lambda *a, **k: iter(rows))
+    monkeypatch.setattr("alinvest.monthly.search_letters", lambda *a, **k: iter(rows))
     result = list_monthly_letters("شپنا", year_month="۱۴۰۵/۰۴")
     assert [row.tracing_no for row in result] == [10]
 
 
 def test_find_monthly_letter_returns_newest_correction(monkeypatch):
     rows = [_letter(10, "گزارش فعالیت ماهانه 1405/04"), _letter(20, "اصلاحیه گزارش فعالیت ماهانه 1405/04")]
-    monkeypatch.setattr("alinvest_codal.monthly.search_letters", lambda *a, **k: iter(rows))
+    monkeypatch.setattr("alinvest.monthly.search_letters", lambda *a, **k: iter(rows))
     assert find_monthly_letter("شپنا", "1405/04").tracing_no == 20
 
 
 def test_latest_monthly_letter_raises_if_no_notice(monkeypatch):
-    monkeypatch.setattr("alinvest_codal.monthly.search_letters", lambda *a, **k: iter([]))
+    monkeypatch.setattr("alinvest.monthly.search_letters", lambda *a, **k: iter([]))
     with pytest.raises(CodalError, match="گزارش فعالیت ماهانه"):
         latest_monthly_letter("شپنا")
 
 
 def test_get_monthly_activity_uses_tracing_no_and_groups_tables(monkeypatch):
     letter = _letter(31, "گزارش فعالیت ماهانه دوره 1405/04")
-    monkeypatch.setattr("alinvest_codal.monthly.get_letter", lambda tracing_no: letter)
-    monkeypatch.setattr("alinvest_codal.monthly.get_datasource", lambda *a, **k: {
+    monkeypatch.setattr("alinvest.monthly.get_letter", lambda tracing_no: letter)
+    monkeypatch.setattr("alinvest.monthly.get_datasource", lambda *a, **k: {
         "periodEndToDate": "1405/04/31",
         "sheets": [{"title_Fa": "مقدار تولید", "tables": [{"cells": [
             {"rowCode": 1, "rowSequence": 1, "columnSequence": 1, "value": "محصول"},
@@ -55,7 +55,7 @@ def test_get_monthly_activity_uses_tracing_no_and_groups_tables(monkeypatch):
 
 
 def test_get_monthly_activity_rejects_wrong_symbol(monkeypatch):
-    monkeypatch.setattr("alinvest_codal.monthly.get_letter", lambda tracing_no: _letter(tracing_no, "گزارش فعالیت ماهانه"))
+    monkeypatch.setattr("alinvest.monthly.get_letter", lambda tracing_no: _letter(tracing_no, "گزارش فعالیت ماهانه"))
     with pytest.raises(CodalError, match="متعلق به نماد"):
         get_monthly_activity("فولاد", tracing_no=31)
 

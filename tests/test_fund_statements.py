@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from alinvest_codal import reports
-from alinvest_codal.funds import find_fund_sheet, fund_statement
-from alinvest_codal.models import Letter
-from alinvest_codal.sheets import SheetOption
+from alinvest import reports
+from alinvest.funds import find_fund_sheet, fund_statement
+from alinvest.models import Letter
+from alinvest.sheets import SheetOption
 
 
 def _letter(tracing_no: int = 10, title: str = "صورت‌های مالی صندوق") -> Letter:
@@ -45,9 +45,9 @@ def _datasource(alias: str) -> dict:
 
 def test_fund_menu_uses_notice_specific_sheet_id_and_alias(monkeypatch):
     letter = _letter()
-    monkeypatch.setattr("alinvest_codal.funds.search_letters", lambda *args, **kwargs: [letter])
+    monkeypatch.setattr("alinvest.funds.search_letters", lambda *args, **kwargs: [letter])
     monkeypatch.setattr(
-        "alinvest_codal.funds.list_sheets",
+        "alinvest.funds.list_sheets",
         lambda *args, **kwargs: [
             SheetOption("501", "صورت خالص دارایی‌ها"),
             SheetOption("502", "صورت سود و زیان"),
@@ -59,7 +59,7 @@ def test_fund_menu_uses_notice_specific_sheet_id_and_alias(monkeypatch):
         calls.append(sheet_id)
         return _datasource("NetAssets")
 
-    monkeypatch.setattr("alinvest_codal.funds.get_datasource", fake_get_datasource)
+    monkeypatch.setattr("alinvest.funds.get_datasource", fake_get_datasource)
     result = fund_statement("آسود", "net_assets", progress=False)
 
     assert calls == ["501"]
@@ -93,16 +93,16 @@ def test_cash_flow_title_with_intervening_persian_suffix_is_recognized():
 
 def test_cash_flow_does_not_substitute_net_assets_activity(monkeypatch):
     letter = _letter()
-    monkeypatch.setattr("alinvest_codal.funds.search_letters", lambda *args, **kwargs: [letter])
+    monkeypatch.setattr("alinvest.funds.search_letters", lambda *args, **kwargs: [letter])
     monkeypatch.setattr(
-        "alinvest_codal.funds.list_sheets",
+        "alinvest.funds.list_sheets",
         lambda *args, **kwargs: [SheetOption("16", "صورت گردش خالص دارایی‌ها")],
     )
 
     def should_not_download(*args, **kwargs):
         raise AssertionError("No substitute sheet should be downloaded for cash flow")
 
-    monkeypatch.setattr("alinvest_codal.funds.get_datasource", should_not_download)
+    monkeypatch.setattr("alinvest.funds.get_datasource", should_not_download)
     skipped = []
     result = fund_statement("آسود", "cash_flow", progress=False, skipped=skipped)
 
@@ -113,14 +113,14 @@ def test_cash_flow_does_not_substitute_net_assets_activity(monkeypatch):
 
 def test_scan_limit_bounds_notices_without_requested_statement(monkeypatch):
     letters = [_letter(n) for n in (10, 9, 8)]
-    monkeypatch.setattr("alinvest_codal.funds.search_letters", lambda *args, **kwargs: letters)
+    monkeypatch.setattr("alinvest.funds.search_letters", lambda *args, **kwargs: letters)
     calls = []
 
     def list_one_notice(letter, **kwargs):
         calls.append(letter.tracing_no)
         return [SheetOption("15", "صورت خالص دارایی‌ها")]
 
-    monkeypatch.setattr("alinvest_codal.funds.list_sheets", list_one_notice)
+    monkeypatch.setattr("alinvest.funds.list_sheets", list_one_notice)
     result = fund_statement("آسود", "cash_flow", max_scan=1, progress=False)
 
     assert result == []
@@ -129,9 +129,9 @@ def test_scan_limit_bounds_notices_without_requested_statement(monkeypatch):
 
 def test_dynamic_cash_flow_id_is_selected_and_wrong_alias_is_rejected(monkeypatch):
     letter = _letter()
-    monkeypatch.setattr("alinvest_codal.funds.search_letters", lambda *args, **kwargs: [letter])
+    monkeypatch.setattr("alinvest.funds.search_letters", lambda *args, **kwargs: [letter])
     monkeypatch.setattr(
-        "alinvest_codal.funds.list_sheets",
+        "alinvest.funds.list_sheets",
         lambda *args, **kwargs: [SheetOption("873", "صورت جریان وجوه نقد")],
     )
     called_ids = []
@@ -140,7 +140,7 @@ def test_dynamic_cash_flow_id_is_selected_and_wrong_alias_is_rejected(monkeypatc
         called_ids.append(sheet_id)
         return _datasource("NetWorkingAssets")
 
-    monkeypatch.setattr("alinvest_codal.funds.get_datasource", fake_get_datasource)
+    monkeypatch.setattr("alinvest.funds.get_datasource", fake_get_datasource)
     skipped = []
     result = fund_statement("آسود", "cash_flow", progress=False, skipped=skipped)
 

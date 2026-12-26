@@ -24,9 +24,9 @@ def _daily(n: int = 40, start_price: float = 100.0, step: float = 1.0, halt_at: 
 # ۱) دانلود یکجا                                                              #
 # --------------------------------------------------------------------------- #
 def test_download_symbols_partial_failure_and_warehouse(tmp_path, monkeypatch):
-    import alinvest_codal.tsetmc as ts
-    from alinvest_codal.bulk import download_symbols
-    from alinvest_codal.warehouse import DataWarehouse
+    import alinvest.tsetmc as ts
+    from alinvest.bulk import download_symbols
+    from alinvest.warehouse import DataWarehouse
 
     def fake_history(symbol, **kw):
         if symbol == "خراب":
@@ -50,7 +50,7 @@ def test_download_symbols_partial_failure_and_warehouse(tmp_path, monkeypatch):
 # ۲) کندل دقیقه‌ای                                                           #
 # --------------------------------------------------------------------------- #
 def test_ticks_to_candles():
-    from alinvest_codal.intraday import ticks_to_candles
+    from alinvest.intraday import ticks_to_candles
 
     ticks = pd.DataFrame({
         "datetime": pd.to_datetime([
@@ -74,8 +74,8 @@ def test_ticks_to_candles():
 
 
 def test_get_intraday_candles_via_mock(monkeypatch):
-    import alinvest_codal.tsetmc as ts
-    from alinvest_codal.intraday import get_intraday_candles
+    import alinvest.tsetmc as ts
+    from alinvest.intraday import get_intraday_candles
 
     ticks = pd.DataFrame({
         "datetime": pd.to_datetime(["2026-01-01 09:01:00", "2026-01-01 09:03:00", "2026-01-01 09:07:00"]),
@@ -92,8 +92,8 @@ def test_get_intraday_candles_via_mock(monkeypatch):
 # ۳) بک‌تست پرتفوی و walk-forward                                             #
 # --------------------------------------------------------------------------- #
 def test_portfolio_backtest_equal_weight():
-    from alinvest_codal.backtest import BacktestConfig
-    from alinvest_codal.portfolio import run_portfolio_backtest
+    from alinvest.backtest import BacktestConfig
+    from alinvest.portfolio import run_portfolio_backtest
 
     prices = {"الف": _daily(10, 100.0, 10.0), "ب": _daily(10, 50.0, 5.0)}
     signals = {"الف": pd.Series([1] + [0] * 9), "ب": pd.Series([1] + [0] * 9)}
@@ -108,8 +108,8 @@ def test_portfolio_backtest_equal_weight():
 
 
 def test_portfolio_sell_and_halt_skip():
-    from alinvest_codal.backtest import BacktestConfig
-    from alinvest_codal.portfolio import run_portfolio_backtest
+    from alinvest.backtest import BacktestConfig
+    from alinvest.portfolio import run_portfolio_backtest
 
     prices = {"الف": _daily(10, 100.0, 10.0, halt_at=4)}
     signals = {"الف": pd.Series([1, 0, 0, -1, 0, 0, 0, 0, 0, 0])}
@@ -121,7 +121,7 @@ def test_portfolio_sell_and_halt_skip():
 
 
 def test_walk_forward_windows():
-    from alinvest_codal.portfolio import walk_forward
+    from alinvest.portfolio import walk_forward
 
     df = _daily(90, 100.0, 1.0)
 
@@ -139,7 +139,7 @@ def test_walk_forward_windows():
 # ۴) رویدادهای کدال + Piotroski/Altman                                        #
 # --------------------------------------------------------------------------- #
 def test_codal_events_classification():
-    from alinvest_codal.events import codal_events
+    from alinvest.events import codal_events
 
     letters = [
         SimpleNamespace(title="پیشنهاد افزایش سرمایه از محل مطالبات", publish_date_time="2026-03-01 10:00:00", sent_date_time=""),
@@ -153,7 +153,7 @@ def test_codal_events_classification():
 
 
 def test_piotroski_and_altman():
-    from alinvest_codal.fundamental import altman_z_score, piotroski_score
+    from alinvest.fundamental import altman_z_score, piotroski_score
 
     full = piotroski_score(net_income=100.0, operating_cash_flow=120.0, roa=0.10, roa_prev=0.08,
                            accrual=-5.0, leverage=0.4, leverage_prev=0.5, current_ratio=1.8,
@@ -179,7 +179,7 @@ def test_piotroski_and_altman():
 # ۵ و ۶) گزارش‌ساز + CLI + سازگاری کلی                                        #
 # --------------------------------------------------------------------------- #
 def test_reporting_excel_and_html(tmp_path):
-    from alinvest_codal.reporting import export_report_excel, export_report_html
+    from alinvest.reporting import export_report_excel, export_report_html
 
     frames = {"اسکن": pd.DataFrame([{"symbol": "فولاد", "pe": 5.0}, {"symbol": "شپنا", "pe": 7.0}]),
               "خلاصه": pd.DataFrame([{"metric": "تعداد", "value": 2}])}
@@ -195,14 +195,14 @@ def test_reporting_excel_and_html(tmp_path):
 
 
 def test_cli_v23_commands(capsys, monkeypatch):
-    import alinvest_codal.cli as cli
-    from alinvest_codal.intraday import CANDLE_COLUMNS
+    import alinvest.cli as cli
+    from alinvest.intraday import CANDLE_COLUMNS
 
     assert cli.main(["version"]) == 0
-    assert capsys.readouterr().out.strip() == "2.6.0"
+    assert capsys.readouterr().out.strip() == "3.0.1"
 
     fake_candles = pd.DataFrame(columns=CANDLE_COLUMNS)
-    monkeypatch.setattr("alinvest_codal.intraday.get_intraday_candles", lambda *a, **k: fake_candles)
+    monkeypatch.setattr("alinvest.intraday.get_intraday_candles", lambda *a, **k: fake_candles)
     assert cli.main(["candles", "فولاد", "--timeframe", "5m"]) == 0
 
     parser = cli.build_parser()
@@ -213,9 +213,9 @@ def test_cli_v23_commands(capsys, monkeypatch):
 
 
 def test_package_v23_exports():
-    import alinvest_codal as pkg
+    import alinvest as pkg
 
-    assert pkg.__version__ == "2.6.0"
+    assert pkg.__version__ == "3.0.1"
     for name in ("bulk", "intraday", "portfolio", "reporting",
                  "download_symbols", "download_market", "BulkDownloadReport",
                  "ticks_to_candles", "get_intraday_candles",

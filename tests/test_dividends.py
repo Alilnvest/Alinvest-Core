@@ -1,9 +1,9 @@
 import pandas as pd
 import pytest
 
-from alinvest_codal import dividends
-from alinvest_codal.exceptions import CodalNotFoundError
-from alinvest_codal.sheets import SheetContent
+from alinvest import dividends
+from alinvest.exceptions import CodalNotFoundError
+from alinvest.sheets import SheetContent
 
 TEXT = ("براساس اطلاعیه منتشره در تاریخ\n1405/04/29\nراُس ساعت 09:00 روز یکشنبه مورخ\n"
         "1405/05/11\nبرگزار گردید")

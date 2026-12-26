@@ -10,8 +10,8 @@ import datetime as dt
 import pandas as pd
 import pytest
 
-from alinvest_codal import tsetmc as ts
-from alinvest_codal.exceptions import CodalNotFoundError
+from alinvest import tsetmc as ts
+from alinvest.exceptions import CodalNotFoundError
 
 
 # --------------------------------------------------------------------------- #
@@ -174,7 +174,7 @@ def _client_types_df() -> pd.DataFrame:
 
 
 def test_buying_power_and_per_capita():
-    from alinvest_codal import tablou
+    from alinvest import tablou
 
     out = tablou.buying_power(_client_types_df())
     # سرانه خرید حقیقی ۱۰۰۰۰، سرانه فروش ۸۰۰۰ => قدرت خرید ۱٫۲۵
@@ -183,7 +183,7 @@ def test_buying_power_and_per_capita():
 
 
 def test_money_flow_with_and_without_price():
-    from alinvest_codal import tablou
+    from alinvest import tablou
 
     with_price = tablou.money_flow(_client_types_df(), last_price=6000)
     assert with_price.iloc[0]["net_individual_volume"] == 600_000
@@ -194,7 +194,7 @@ def test_money_flow_with_and_without_price():
 
 
 def test_suspicious_volume():
-    from alinvest_codal import tablou
+    from alinvest import tablou
 
     hist = pd.DataFrame({"volume": [100] * 30 + [500]})
     result = tablou.suspicious_volume(hist, window=30, threshold=3.0)
@@ -203,7 +203,7 @@ def test_suspicious_volume():
 
 
 def test_liquidity_score_missing_data_is_none():
-    from alinvest_codal import tablou
+    from alinvest import tablou
 
     assert tablou.liquidity_score({}, None) is None
     score = tablou.liquidity_score(
@@ -227,7 +227,7 @@ def _ohlcv(n: int = 120) -> pd.DataFrame:
 
 
 def test_technical_indicators_shapes_and_ranges():
-    from alinvest_codal import technical
+    from alinvest import technical
 
     df = _ohlcv()
     enriched = technical.add_indicators(df)
@@ -244,7 +244,7 @@ def test_technical_indicators_shapes_and_ranges():
 
 
 def test_technical_rsi_flat_series_is_not_zero_faked():
-    from alinvest_codal import technical
+    from alinvest import technical
 
     df = _ohlcv(30)
     df["close"] = 100.0
@@ -256,7 +256,7 @@ def test_technical_rsi_flat_series_is_not_zero_faked():
 # بنیادی و اسکرینر                                                            #
 # --------------------------------------------------------------------------- #
 def test_valuation_ratios():
-    from alinvest_codal import fundamental
+    from alinvest import fundamental
 
     out = fundamental.valuation_ratios(price=6000, eps=693, sector_pe=12.91, psr=2780.405)
     assert out["pe"] == pytest.approx(6000 / 693)
@@ -266,7 +266,7 @@ def test_valuation_ratios():
 
 
 def test_peer_comparison_and_screen():
-    from alinvest_codal import fundamental
+    from alinvest import fundamental
 
     watch = pd.DataFrame([
         {"symbol": "الف", "group_number": 27, "last_price": 1000, "eps": 100, "value": 10**9},
@@ -282,7 +282,7 @@ def test_peer_comparison_and_screen():
 
 
 def test_screen_tablou_filters():
-    from alinvest_codal import tablou
+    from alinvest import tablou
 
     watch = pd.DataFrame([
         {"inscode": "1", "symbol": "الف", "last_price": 1000, "value": 100, "volume": 100, "count": 5},
@@ -296,9 +296,9 @@ def test_screen_tablou_filters():
 
 
 def test_package_v2_exports_and_backcompat():
-    import alinvest_codal as pkg
+    import alinvest as pkg
 
-    assert pkg.__version__ == "2.6.0"
+    assert pkg.__version__ == "3.0.1"
     for name in ("tsetmc", "tablou", "technical", "fundamental", "screening",
                  "resolve_symbol", "get_price_history", "scan_market"):
         assert hasattr(pkg, name), name

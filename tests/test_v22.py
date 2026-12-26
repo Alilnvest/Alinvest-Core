@@ -21,7 +21,7 @@ def _history(n: int = 10, start: str = "2026-01-01") -> pd.DataFrame:
 # تعدیل کامل                                                                  #
 # --------------------------------------------------------------------------- #
 def test_apply_full_adjustment_capital_and_dividend():
-    from alinvest_codal.adjust import adjustment_factors, apply_full_adjustment
+    from alinvest.adjust import adjustment_factors, apply_full_adjustment
 
     df = _history(6)
     changes = pd.DataFrame([{"date": pd.Timestamp("2026-01-05"), "shares_old": 100.0, "shares_new": 200.0}])
@@ -41,7 +41,7 @@ def test_apply_full_adjustment_capital_and_dividend():
 
 
 def test_apply_full_adjustment_no_events_gap_only():
-    from alinvest_codal.adjust import apply_full_adjustment
+    from alinvest.adjust import apply_full_adjustment
 
     df = _history(4)
     df.loc[2, "yesterday"] = 50.0  # شکاف در روز سوم
@@ -54,7 +54,7 @@ def test_apply_full_adjustment_no_events_gap_only():
 # کیفیت داده                                                                  #
 # --------------------------------------------------------------------------- #
 def test_validate_history_and_score():
-    from alinvest_codal.quality import quality_score, validate_history
+    from alinvest.quality import quality_score, validate_history
 
     good = _history(5)
     report = validate_history(good)
@@ -72,7 +72,7 @@ def test_validate_history_and_score():
 
 
 def test_flag_anomalies_halts_freshness():
-    from alinvest_codal.quality import detect_trading_halts, flag_price_anomalies, freshness_report
+    from alinvest.quality import detect_trading_halts, flag_price_anomalies, freshness_report
 
     df = _history(8)
     df.loc[5, "close"] = 150.0  # بازده روزانهٔ بزرگ
@@ -97,7 +97,7 @@ def test_flag_anomalies_halts_freshness():
 # تقویم رویدادها                                                              #
 # --------------------------------------------------------------------------- #
 def test_build_event_calendar():
-    from alinvest_codal.events import build_event_calendar, events_between
+    from alinvest.events import build_event_calendar, events_between
 
     changes = pd.DataFrame([{"date": pd.Timestamp("2026-03-30"), "shares_old": 150.0, "shares_new": 193.5}])
     dps = pd.DataFrame([{"date": pd.Timestamp("2026-05-01"), "dps_after_tax": 200.0}])
@@ -113,7 +113,7 @@ def test_build_event_calendar():
 # بک‌تست                                                                      #
 # --------------------------------------------------------------------------- #
 def test_run_backtest_no_lookahead_and_skip_halt():
-    from alinvest_codal.backtest import BacktestConfig, run_backtest
+    from alinvest.backtest import BacktestConfig, run_backtest
 
     n = 7
     df = pd.DataFrame({
@@ -141,7 +141,7 @@ def test_run_backtest_no_lookahead_and_skip_halt():
 
 
 def test_signals_from_money_flow_and_movement():
-    from alinvest_codal.backtest import signals_from_movement_power, signals_from_money_flow
+    from alinvest.backtest import signals_from_movement_power, signals_from_money_flow
 
     flow = pd.DataFrame({"smart_money_entry": [True, False, False],
                          "smart_money_exit": [False, False, True]})
@@ -154,7 +154,7 @@ def test_signals_from_money_flow_and_movement():
 # انبار داده                                                                  #
 # --------------------------------------------------------------------------- #
 def test_warehouse_save_load_incremental(tmp_path):
-    from alinvest_codal.warehouse import DataWarehouse, warehouse_available_formats
+    from alinvest.warehouse import DataWarehouse, warehouse_available_formats
 
     assert "csv" in warehouse_available_formats()
     wh = DataWarehouse(tmp_path)
@@ -177,18 +177,18 @@ def test_warehouse_save_load_incremental(tmp_path):
 # هشدار                                                                      #
 # --------------------------------------------------------------------------- #
 def test_alert_engine_queue_lock_and_break():
-    from alinvest_codal.alerts import AlertEngine, queue_alerts
+    from alinvest.alerts import AlertEngine, queue_alerts
 
     engine = AlertEngine(queue_alerts())
     snap1 = pd.DataFrame([{
         "inscode": "1", "symbol": "الف", "last_price": 1000, "adj_close": 990,
         "max_price_allowed": 1000, "min_price_allowed": 900,
-        "order_book": [{"zmd": 500, "zmo": 0}],
+        "order_book": [{"qmd": 500, "qmo": 0}],
     }])
     snap2 = pd.DataFrame([{
         "inscode": "1", "symbol": "الف", "last_price": 980, "adj_close": 990,
         "max_price_allowed": 1000, "min_price_allowed": 900,
-        "order_book": [{"zmd": 0, "zmo": 0}],
+        "order_book": [{"qmd": 0, "qmo": 0}],
     }])
     a1 = engine.evaluate(snap1)
     a2 = engine.evaluate(snap2)
@@ -204,7 +204,7 @@ def test_alert_engine_queue_lock_and_break():
 # بنیادی جدید + CLI + سازگاری کلی                                            #
 # --------------------------------------------------------------------------- #
 def test_fundamental_v22():
-    from alinvest_codal.fundamental import cash_flow_ratios, dupont_decomposition, earnings_quality
+    from alinvest.fundamental import cash_flow_ratios, dupont_decomposition, earnings_quality
 
     eq = earnings_quality(operating_cash_flow=150.0, net_income=100.0, total_assets=1000.0, revenue=500.0)
     assert eq["cash_conversion"] == pytest.approx(1.5)
@@ -220,20 +220,20 @@ def test_fundamental_v22():
 
 
 def test_cli_parser_and_version(capsys):
-    from alinvest_codal.cli import build_parser, main
+    from alinvest.cli import build_parser, main
 
     parser = build_parser()
     args = parser.parse_args(["history", "فولاد", "--adjust", "gap"])
     assert args.command == "history" and args.adjust == "gap"
     assert main(["version"]) == 0
     out = capsys.readouterr().out.strip()
-    assert out == "2.6.0"
+    assert out == "3.0.1"
 
 
 def test_package_v22_exports():
-    import alinvest_codal as pkg
+    import alinvest as pkg
 
-    assert pkg.__version__ == "2.6.0"
+    assert pkg.__version__ == "3.0.1"
     for name in ("adjust", "quality", "events", "backtest", "warehouse", "alerts",
                  "apply_full_adjustment", "validate_history", "quality_score",
                  "build_event_calendar", "run_backtest", "BacktestConfig",

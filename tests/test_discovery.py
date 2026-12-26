@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from alinvest_codal import CodalError, Company, FinancialReport, find_annual_report, find_companies, financial_years
-from alinvest_codal import discovery
+from alinvest import CodalError, Company, FinancialReport, find_annual_report, find_companies, financial_years
+from alinvest import discovery
 
 
 class _Response:
@@ -203,10 +203,10 @@ def test_find_annual_report_validates_symbol_and_jalali_date(monkeypatch):
 
 
 def test_find_annual_report_filters_period_and_preserves_primary_entity_defaults(monkeypatch):
-    from alinvest_codal import reports
+    from alinvest import reports
 
     def letter(tracing_no, title):
-        from alinvest_codal.models import Letter
+        from alinvest.models import Letter
 
         return Letter(
             tracing_no=tracing_no, symbol="فولاد", company_name="شرکت نمونه", title=title,

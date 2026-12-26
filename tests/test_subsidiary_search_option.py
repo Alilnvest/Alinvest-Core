@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from alinvest_codal import reports
-from alinvest_codal.models import Letter
+from alinvest import reports
+from alinvest.models import Letter
 
 
 def _letter() -> Letter:
@@ -51,10 +51,10 @@ def _datasource() -> dict:
 def test_subsidiary_option_reaches_sequential_search(monkeypatch, include_subsidiaries):
     search_options: dict = {}
     monkeypatch.setattr(
-        "alinvest_codal.reports.search_letters",
+        "alinvest.reports.search_letters",
         lambda *args, **kwargs: (search_options.update(kwargs) or iter([_letter()])),
     )
-    monkeypatch.setattr("alinvest_codal.reports.get_datasource", lambda *args, **kwargs: _datasource())
+    monkeypatch.setattr("alinvest.reports.get_datasource", lambda *args, **kwargs: _datasource())
 
     result = reports.income_statement(
         "بموتو",
@@ -70,10 +70,10 @@ def test_subsidiary_option_reaches_sequential_search(monkeypatch, include_subsid
 def test_subsidiary_option_reaches_parallel_search(monkeypatch):
     search_options: dict = {}
     monkeypatch.setattr(
-        "alinvest_codal.reports.search_letters",
+        "alinvest.reports.search_letters",
         lambda *args, **kwargs: (search_options.update(kwargs) or iter([_letter()])),
     )
-    monkeypatch.setattr("alinvest_codal.reports.get_datasource", lambda *args, **kwargs: _datasource())
+    monkeypatch.setattr("alinvest.reports.get_datasource", lambda *args, **kwargs: _datasource())
 
     result = reports.income_statement(
         "بموتو",
